@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>FLASH ZENITH · GET 103 · FUHAS Enugu</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#0D0D14;
+  --surface:#13131E;
+  --card:#1A1A2A;
+  --card2:#20203200;
+  --border:#2C2C42;
+  --border2:#3A3A55;
+  --gold:#E8A020;
+  --gold2:#F5C55A;
+  --text:#E2E2EE;
+  --muted:#6B6B8E;
+  --green:#3ECFA0;
+  --red:#F0616D;
+  --blue:#7B9CFF;
+  --purple:#A78BFA;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);
+  color:var(--text);
+  font-family:'Manrope',sans-serif;
+  font-size:14px;
+  line-height:1.6;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 90% -10%, rgba(232,160,32,0.06) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 40% at -10% 80%, rgba(123,156,255,0.05) 0%,transparent 60%),
+    radial-gradient(ellipse 30% 30% at 50% 110%, rgba(62,207,160,0.04) 0%,transparent 60%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ── TOPBAR ── */
+#topbar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(13,13,20,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  padding:0 20px;
+  height:58px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{
+  width:36px;height:36px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;font-size:18px;color:#000;
+  letter-spacing:0.02em;flex-shrink:0;
+}
+.logo-text{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:0.12em;color:var(--text)}
+.logo-sub{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-top:-2px}
+.score-pill{
+  display:flex;align-items:center;gap:8px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:999px;padding:6px 14px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+}
+.score-dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0}
+
+/* ── MAIN WRAPPER ── */
+#app{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:24px 16px 60px}
+
+/* ── HOME SCREEN ── */
+.home-hero{text-align:center;padding:40px 0 32px;position:relative}
+.home-eyebrow{
+  display:inline-block;
+  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;
+  color:var(--gold);text-transform:uppercase;margin-bottom:14px;
+  border:1px solid rgba(232,160,32,0.3);border-radius:999px;padding:4px 14px;
+}
+.home-title{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(42px,8vw,72px);
+  letter-spacing:0.06em;line-height:1;
+  background:linear-gradient(135deg,#fff 0%,var(--gold2) 50%,var(--gold) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:10px;
+}
+.home-subtitle{font-size:13px;color:var(--muted);max-width:420px;margin:0 auto 28px}
+.stats-row{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-bottom:32px}
+.stat-box{text-align:center}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:0.05em;color:var(--gold);line-height:1}
+.stat-lbl{font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:2px}
+
+/* ── GLOBAL PROGRESS ── */
+.gp-bar{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px 20px;margin-bottom:28px;
+}
+.gp-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.bar-track{height:6px;background:var(--border);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:999px;transition:width 0.6s cubic-bezier(.4,0,.2,1)}
+
+/* ── SECTION HEADER ── */
+.sec-head{
+  display:flex;align-items:center;gap:10px;
+  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:14px;
+}
+.sec-head::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ── TOPIC GRID ── */
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.topic-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px;cursor:pointer;
+  transition:transform 0.2s,border-color 0.2s,box-shadow 0.2s;
+  position:relative;overflow:hidden;
+}
+.topic-card::before{
+  content:'';position:absolute;inset:0;opacity:0;transition:opacity 0.2s;
+  background:linear-gradient(135deg,rgba(232,160,32,0.05),transparent);
+}
+.topic-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,0.4)}
+.topic-card:hover::before{opacity:1}
+.tc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.tc-code{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted)}
+.tc-emoji{font-size:20px;line-height:1}
+.tc-title{font-family:'Manrope',sans-serif;font-weight:700;font-size:13px;margin-bottom:10px;line-height:1.4}
+.tc-progress{display:flex;align-items:center;gap:8px}
+.tc-bar{flex:1;height:3px;background:var(--border);border-radius:999px;overflow:hidden}
+.tc-fill{height:100%;border-radius:999px;transition:width 0.5s ease}
+.tc-pct{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted)}
+.tc-meta{font-size:11px;color:var(--muted);margin-top:6px}
+
+/* ── PRIORITY PANEL ── */
+.priority-panel{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px;margin-top:20px;
+}
+.priority-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ptag{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+  border-radius:8px;padding:6px 12px;font-size:12px;
+}
+
+/* ── TOPIC VIEW ── */
+.back-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);
+  cursor:pointer;border:none;background:none;margin-bottom:20px;
+  transition:color 0.15s;padding:0;
+}
+.back-btn:hover{color:var(--gold)}
+
+.topic-header{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px;margin-bottom:18px;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+}
+.th-left{flex:1}
+.th-eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:4px}
+.th-title{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:0.06em;line-height:1.1}
+.th-right{text-align:right;flex-shrink:0}
+.th-score{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:0.04em;line-height:1}
+.th-score-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted)}
+.th-bar{margin-top:12px;height:4px;background:var(--border);border-radius:999px;overflow:hidden}
+
+/* ── TABS ── */
+.tab-strip{
+  display:flex;gap:4px;overflow-x:auto;padding-bottom:2px;
+  scrollbar-width:none;margin-bottom:18px;
+}
+.tab-strip::-webkit-scrollbar{display:none}
+.tab-btn{
+  white-space:nowrap;flex-shrink:0;
+  padding:8px 16px;border-radius:8px;border:1px solid var(--border);
+  font-family:'Manrope',sans-serif;font-size:12px;font-weight:600;cursor:pointer;
+  transition:all 0.15s;
+}
+.tab-btn.on{background:var(--gold);color:#000;border-color:var(--gold)}
+.tab-btn:not(.on){background:transparent;color:var(--muted)}
+.tab-btn:not(.on):hover{color:var(--gold);border-color:var(--gold)}
+
+/* ── QUESTION CARDS ── */
+.q-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px;margin-bottom:12px;
+  transition:border-color 0.2s;
+}
+.q-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:6px;
+  background:rgba(232,160,32,0.12);border:1px solid rgba(232,160,32,0.25);
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);
+  flex-shrink:0;margin-right:10px;
+}
+.q-text-row{display:flex;align-items:flex-start;margin-bottom:14px}
+.q-text{font-weight:600;font-size:13.5px;line-height:1.55;flex:1}
+
+/* options */
+.opt{
+  display:flex;align-items:flex-start;gap:10px;width:100%;
+  padding:10px 14px;margin-bottom:7px;
+  border-radius:9px;border:1px solid var(--border);
+  background:rgba(255,255,255,0.02);color:var(--text);
+  cursor:pointer;font-family:'Manrope',sans-serif;font-size:13px;font-weight:500;
+  text-align:left;transition:all 0.15s;
+}
+.opt:last-of-type{margin-bottom:0}
+.opt:hover:not(:disabled){border-color:var(--gold);background:rgba(232,160,32,0.06);color:var(--text)}
+.opt-letter{
+  width:22px;height:22px;flex-shrink:0;border-radius:5px;
+  background:var(--border);display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-top:0px;
+  transition:all 0.15s;
+}
+.opt.correct{border-color:var(--green)!important;background:rgba(62,207,160,0.08)!important;color:var(--green)!important}
+.opt.correct .opt-letter{background:rgba(62,207,160,0.2);color:var(--green)}
+.opt.wrong{border-color:var(--red)!important;background:rgba(240,97,109,0.08)!important;color:var(--red)!important}
+.opt.wrong .opt-letter{background:rgba(240,97,109,0.2);color:var(--red)}
+
+/* explanation */
+.explanation{
+  margin-top:12px;padding:14px 16px;
+  border-left:3px solid var(--green);
+  background:rgba(62,207,160,0.05);border-radius:0 8px 8px 0;
+  font-size:13px;line-height:1.65;
+  animation:fadeSlide 0.25s ease;
+}
+.exp-label{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.08em}
+.exp-label.correct{color:var(--green)}
+.exp-label.wrong{color:var(--red)}
+.explanation.wrong-exp{border-left-color:var(--red);background:rgba(240,97,109,0.05)}
+
+@keyframes fadeSlide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── INFO CARDS (mistakes/tricks/mnemonic) ── */
+.info-section{margin-bottom:20px}
+.info-section-head{
+  font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:0.1em;
+  margin-bottom:12px;display:flex;align-items:center;gap:8px;
+}
+.info-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;margin-bottom:10px;
+}
+.info-card-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;cursor:pointer;gap:12px;
+  transition:background 0.15s;
+}
+.info-card-head:hover{background:rgba(255,255,255,0.02)}
+.info-card-num{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  padding:3px 8px;border-radius:5px;flex-shrink:0;
+}
+.info-card-q{font-weight:600;font-size:13px;flex:1}
+.info-card-arrow{font-size:12px;color:var(--muted);flex-shrink:0;transition:transform 0.2s}
+.info-card-arrow.open{transform:rotate(90deg)}
+.info-card-body{
+  padding:0 18px;max-height:0;overflow:hidden;
+  transition:max-height 0.3s ease,padding 0.3s ease;
+}
+.info-card-body.open{max-height:300px;padding:0 18px 16px}
+.info-card-body p{font-size:13px;line-height:1.65;border-left:3px solid;padding-left:12px}
+
+/* mistake = red, trick = blue, mnemonic = gold */
+.mistake .info-card-num{background:rgba(240,97,109,0.12);color:var(--red);border:1px solid rgba(240,97,109,0.2)}
+.mistake .info-card-body p{border-left-color:var(--red);background:rgba(240,97,109,0.04);padding:10px 12px;border-radius:0 6px 6px 0}
+.trick .info-card-num{background:rgba(123,156,255,0.12);color:var(--blue);border:1px solid rgba(123,156,255,0.2)}
+.trick .info-card-body p{border-left-color:var(--blue);background:rgba(123,156,255,0.04);padding:10px 12px;border-radius:0 6px 6px 0}
+
+/* ── MNEMONIC CARD ── */
+.mnemonic-card{
+  background:linear-gradient(135deg,rgba(232,160,32,0.08),rgba(245,197,90,0.04));
+  border:1px solid rgba(232,160,32,0.25);border-radius:var(--radius);
+  padding:24px;margin-bottom:16px;
+}
+.mnemo-icon{font-size:32px;margin-bottom:10px}
+.mnemo-head{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.08em;color:var(--gold);margin-bottom:10px}
+.mnemo-text{font-size:14px;line-height:1.8;font-weight:500}
+
+/* ── PERFORMANCE CARD ── */
+.perf-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;
+}
+.perf-head{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.perf-ring-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.perf-ring{
+  width:90px;height:90px;border-radius:50%;flex-shrink:0;
+  border:3px solid var(--gold);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(232,160,32,0.06);
+}
+.perf-pct{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold);letter-spacing:0.04em;line-height:1}
+.perf-pct-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted)}
+.perf-info{flex:1}
+.perf-grade{font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;margin-bottom:4px}
+.perf-detail{font-size:12px;color:var(--muted)}
+.perf-bar-wrap{margin-top:14px}
+.perf-bar-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:6px}
+
+/* ── GOLDEN REVISION SHEET ── */
+.golden-section{background:var(--card);border:1px solid rgba(232,160,32,0.3);border-radius:var(--radius);overflow:hidden;margin-bottom:20px}
+.golden-head{
+  background:linear-gradient(135deg,rgba(232,160,32,0.15),rgba(245,197,90,0.08));
+  padding:18px 20px;border-bottom:1px solid rgba(232,160,32,0.2);
+}
+.golden-head-title{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:0.1em;color:var(--gold)}
+.golden-head-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.golden-body{padding:16px 20px}
+.golden-item{
+  display:flex;gap:10px;padding:10px 0;
+  border-bottom:1px solid var(--border);font-size:13px;line-height:1.6;
+}
+.golden-item:last-child{border-bottom:none}
+.golden-term{font-weight:700;color:var(--gold2);flex-shrink:0;min-width:140px}
+.formula-row{
+  font-family:'JetBrains Mono',monospace;font-size:12px;
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+  border-radius:8px;padding:8px 12px;margin:6px 0;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  flex-wrap:wrap;
+}
+.formula-name{color:var(--muted);font-size:10px}
+.formula-val{color:var(--gold2)}
+.trap-item{
+  display:flex;gap:10px;padding:10px 14px;
+  background:rgba(240,97,109,0.05);border:1px solid rgba(240,97,109,0.15);
+  border-radius:9px;margin-bottom:8px;font-size:13px;line-height:1.6;
+}
+.trap-icon{color:var(--red);flex-shrink:0;margin-top:2px}
+.mnemo-list-item{
+  display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;
+}
+.mnemo-list-item:last-child{border-bottom:none}
+.mnemo-bullet{color:var(--gold);flex-shrink:0}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.fade-in{animation:fadeIn 0.3s ease}
+
+/* ── RESPONSIVE ── */
+@media(max-width:520px){
+  .stats-row{gap:18px}
+  .stat-num{font-size:28px}
+  .topic-grid{grid-template-columns:1fr 1fr}
+  .topic-card{padding:14px}
+  .tc-title{font-size:12px}
+  .th-score{font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div id="topbar">
+  <div class="logo">
+    <div class="logo-mark">FZ</div>
+    <div>
+      <div class="logo-text">FLASH ZENITH</div>
+      <div class="logo-sub">GET 103 · FUHAS Enugu · 100 Level</div>
+    </div>
+  </div>
+  <div class="score-pill">
+    <div class="score-dot"></div>
+    <span id="global-score">Score: 0 / 0</span>
+  </div>
+</div>
+
+<div id="app"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   DATA — ALL 10 TOPICS
+═══════════════════════════════════════════════════════════ */
+const TOPICS = [
+{id:0,code:'T01',title:'Workshop Safety & Safety Culture',emoji:'🦺',color:'#F0616D',
+questions:[
+{q:'Workshop safety is best defined as:',opts:['Rules for machine operation only','A set of rules, practices, and PPE designed to prevent accidents and protect workers','Personal choice for workers to protect themselves','Government regulations that apply only to large industries'],ans:1,exp:'Workshop safety is a comprehensive set of rules, practices, and equipment designed to prevent accidents in the workshop environment.'},
+{q:'The correct first-aid treatment for a burn in the workshop is:',opts:['Apply butter or oil to soothe the area','Cover immediately with a dry cloth','Cool with running cold water for 10–20 minutes','Apply ice directly to the burned area'],ans:2,exp:'Burns must be cooled with running cold water for 10–20 minutes. NEVER use ice (causes frostbite) or butter (traps heat and worsens injury). This is a very common exam trap in Nigeria.'},
+{q:'Which fire extinguisher is suitable ONLY for Class A fires?',opts:['CO₂ extinguisher','Dry powder extinguisher','Water extinguisher','Foam extinguisher'],ans:2,exp:'Water extinguishers are ONLY safe for Class A fires (ordinary solids: wood, paper, cloth). NEVER use water on Class B (flammable liquids), C (gases), or D (metals) fires.'},
+{q:'A fire involving a pool of spilled petrol is classified as:',opts:['Class A fire','Class B fire','Class C fire','Class D fire'],ans:1,exp:'Class B fires involve flammable liquids (petrol, oil, grease). Use Foam, CO₂, or Dry Powder — NEVER water (it spreads burning oil).'},
+{q:'What does PPE stand for?',opts:['Personal Protection Equipment','Personal Protective Equipment','Professional Protective Equipment','Protective Personal Ensemble'],ans:1,exp:'PPE = Personal Protective Equipment. Note: "Protective" not "Protection." This wording distinction is commonly tested in CBT questions.'},
+{q:'In the fire class mnemonic "A Boy Can Die," what does "B" represent?',opts:['Burning metals','Burning gases','Burning liquids (flammable liquids)','Building fires'],ans:2,exp:'"B" = Burning liquids (petrol, oil, grease, paint). Class A=Ash (solids), B=Burning liquids, C=Cylinder gases, D=Dangerous metals.'},
+{q:'A CO₂ extinguisher is IDEAL for electrical fires because:',opts:['It is the cheapest option available','It conducts electricity for better cooling','It leaves no residue and does not conduct electricity','It reacts with oil to form a foam barrier'],ans:2,exp:'CO₂ is ideal for electrical fires because it leaves no residue (no damage to equipment) and does not conduct electricity (no shock risk to the operator).'},
+{q:'In a workshop, PPE is considered:',opts:['The first and most important line of defence against hazards','A last resort defence after engineering controls have failed','Optional equipment for skilled workers','Required only for students, not professionals'],ans:1,exp:'PPE is the LAST line of defence — engineering controls (guards, ventilation, enclosures) and administrative controls should be implemented first. PPE only protects the wearer if other controls fail.'},
+{q:'Which of the following is NOT a cause of workshop accidents?',opts:['Carelessness and fatigue','Proper housekeeping and training','Faulty equipment','Lack of safety training'],ans:1,exp:'Proper housekeeping and training PREVENTS accidents — they are not causes. Accidents are caused by carelessness, poor housekeeping, lack of training, and faulty equipment.'},
+{q:'Flammable gases (LPG, hydrogen) fall under which fire class?',opts:['Class A','Class B','Class C','Class D'],ans:2,exp:'Class C fires involve flammable gases (LPG, hydrogen, acetylene). Use Dry Powder only and TURN OFF the gas supply first — extinguishing without stopping gas flow is pointless.'},
+{q:'What PPE is worn to protect the eyes from flying particles?',opts:['Face shield only','Safety goggles','Hard hat','Ear defenders'],ans:1,exp:'Safety goggles protect the eyes from flying particles, sparks, and chemical splashes. A face shield is worn additionally for welding or heavy grinding but goggles are the primary eye PPE.'},
+{q:'The correct sequence for treating an eye injury in the workshop is:',opts:['Rub the eye firmly to remove the particle','Flush with clean water for 15 minutes — do NOT rub','Apply butter and cover with a cloth','Press a cloth firmly against the eye'],ans:1,exp:'Eye injuries: flush with CLEAN WATER for 15 minutes. DO NOT rub — rubbing embeds particles deeper. Seek medical attention immediately after flushing.'},
+{q:'Class D fires involve:',opts:['Dry paper and timber','Diesel and other fuels','Dangerous combustible metals like magnesium and sodium','Dusty workshop air'],ans:2,exp:'Class D fires involve combustible metals (magnesium, sodium, potassium, titanium). ONLY special dry metal fire powder works — standard extinguishers can react explosively with these metals.'},
+{q:'A workshop layout should ALWAYS include:',opts:['Maximum number of machines in minimum space','Clear emergency exits and free movement pathways','Machines facing walls to save floor space','No storage areas inside the workshop'],ans:1,exp:'Workshop layout must allow free movement between machines, have clearly marked emergency exits and evacuation routes, and include designated first aid and fire fighting equipment locations.'},
+{q:'Safety goggles, ear defenders, hard hat, gloves, and safety boots are all examples of:',opts:['Engineering controls','Administrative controls','Personal Protective Equipment (PPE)','Job safety analysis tools'],ans:2,exp:'All items worn on the body to protect against hazards are PPE. Engineering controls (machine guards, ventilation) and administrative controls (procedures, training schedules) are separate categories.'},
+],
+mistakes:['Confusing "Protection" with "Protective" in PPE — the correct term is Personal PROTECTIVE Equipment.','Applying ice or butter to burns — the only correct treatment is cold running water for 10–20 minutes.','Using water on electrical or oil fires — water is ONLY for Class A fires.','Saying PPE is the "first" line of defence — it is the LAST resort after engineering controls.','Inventing "Class E" for electrical fires — there is no Class E. Electrical fires use CO₂ or dry powder.'],
+tricks:['Fire class question: options include "Class E" — this does not exist. Pick the material type, not a letter.','They show a Class C fire scenario and ask for the extinguisher — students choose CO₂ but Dry Powder is the answer for gas fires.','They ask "what PPE protects the lungs?" — many students write goggles. Correct answer is respirator/dust mask.','PPE definition question includes "Professional Protective Equipment" as an option — it\'s always PERSONAL.','Burn first aid: options include ice and butter alongside cold running water — this is a well-known Nigerian exam trap.'],
+mnemonic:'🔥 Fire Classes → "A BOY CAN DIE": A=Ash (solids) · B=Burning liquids · C=Cylinder gases · D=Dangerous metals\n🦺 PPE head to toe → "HGEA-GB": Hard hat · Goggles · Ear defenders · Apron · Gloves · Boots\n💧 Burns → Cold running water 10–20 min. NEVER ice. NEVER butter.'
+},
+
+{id:1,code:'T02',title:'Measuring Instruments & Metrology',emoji:'📏',color:'#7B9CFF',
+questions:[
+{q:'Metrology is defined as:',opts:['The study of weather and atmospheric conditions','The science of measurement — accuracy, standardisation, and application of instruments in engineering','The study of metals and their properties','Measuring the speed of machines in a workshop'],ans:1,exp:'Metrology = Metro (measure) + logy (study of). It is the science concerned with the accuracy, standardisation, and practical application of measuring instruments in engineering.'},
+{q:'The least count of a standard micrometer screw gauge is:',opts:['0.5mm','0.05mm','0.01mm','0.001mm'],ans:2,exp:'A standard micrometer has a least count of 0.01mm. This means it can read to the nearest 0.01mm — making it more precise than a Vernier caliper (0.02mm) or steel rule (0.5mm).'},
+{q:'A Vernier caliper with 50 divisions on the Vernier scale has a least count of:',opts:['0.05mm','0.02mm','0.01mm','0.1mm'],ans:1,exp:'50-division Vernier: least count = 1mm ÷ 50 = 0.02mm. More divisions = more precise. 20-division Vernier has LC = 0.05mm (less precise). More divisions always equals MORE precision.'},
+{q:'To read a Vernier caliper, the total reading equals:',opts:['Vernier scale reading only','Main scale reading only','Main scale + (aligned Vernier division × least count)','Vernier division × least count only'],ans:2,exp:'Vernier reading = Main Scale + (aligned Vernier division × Least Count). Step 1: read main scale to left of Vernier zero. Step 2: find which Vernier line aligns with any main scale line. Step 3: add them.'},
+{q:'A micrometer reads: Sleeve = 7.5mm, Thimble = 23 divisions. The total reading is:',opts:['7.23mm','7.73mm','7.50mm','8.00mm'],ans:1,exp:'Total = Sleeve + (Thimble × 0.01) = 7.5 + (23 × 0.01) = 7.5 + 0.23 = 7.73mm. Always read sleeve first, then thimble, then add.'},
+{q:'Which instrument is used to measure small gap clearances such as spark plug gaps?',opts:['Dial indicator','Thread gauge','Feeler gauge','Combination square'],ans:2,exp:'A feeler gauge consists of thin metal blades of known thickness. You insert blades until one fits snugly — that blade\'s thickness equals the gap. Used for spark plugs, valve clearances, and bearing checks.'},
+{q:'The combination square is used to:',opts:['Measure internal diameters only','Check squareness and lay out 45° and 90° angles','Measure thread pitch and TPI','Detect surface irregularities and runout'],ans:1,exp:'The combination square is versatile: it measures and marks 90° and 45° angles, checks squareness of surfaces, and can be used to locate the centre of circular stock.'},
+{q:'The dial indicator (dial gauge) is primarily used for:',opts:['Measuring external diameters','Detecting surface variations, alignment, and runout in assemblies','Measuring thread pitch','Cutting small grooves in metal surfaces'],ans:1,exp:'A dial indicator detects tiny mechanical variations — surface irregularities, eccentricity, runout, and misalignment in rotating assemblies. It magnifies small movements into readable dial divisions.'},
+{q:'Which of the following correctly ranks instruments from LEAST to MOST precise?',opts:['Steel rule → Vernier caliper → Micrometer','Micrometer → Vernier caliper → Steel rule','Vernier caliper → Steel rule → Micrometer','All three instruments have the same precision'],ans:0,exp:'Precision order: Steel Rule (±0.5mm) → Vernier Caliper (±0.02mm) → Micrometer (±0.01mm). More complex instrument = higher precision. Micrometer is the most precise of the three.'},
+{q:'Before using any measuring instrument, you must first:',opts:['Warm it up for 5 minutes','Check for and correct zero error','Clean it with oil','Test it on a sample workpiece'],ans:1,exp:'Always check for zero error before use. A zero error means the instrument reads non-zero when fully closed — you must add or subtract this value from all readings to get accurate measurements.'},
+{q:'A thread gauge is used to:',opts:['Measure thread depth','Cut threads onto a rod','Identify the pitch (mm) and TPI of internal and external threads','Measure the diameter of threaded parts'],ans:2,exp:'A thread gauge (thread pitch gauge) consists of blades with different thread profiles. Match the blade to a thread to identify its pitch in mm (metric) or threads per inch — TPI (imperial/British).'},
+{q:'Which micrometer part applies consistent measuring pressure to prevent overtightening?',opts:['Spindle','Thimble','Ratchet','Sleeve'],ans:2,exp:'The ratchet (or friction thimble) at the end of the micrometer slips when a preset pressure is reached — ensuring you always apply the same force and get repeatable, accurate readings.'},
+{q:'A micrometer reads: Sleeve = 6.5mm, Thimble = 47. What is the total reading?',opts:['6.97mm','6.47mm','7.47mm','7.17mm'],ans:0,exp:'Total = 6.5 + (47 × 0.01) = 6.5 + 0.47 = 6.97mm. This is a classic exam calculation question — write formula first, substitute, then calculate.'},
+{q:'The steel rule has a typical least count of:',opts:['0.01mm','0.02mm','0.1mm','0.5mm–1mm'],ans:3,exp:'A steel rule has a least count of about 0.5mm (metric) or 1/32 inch (imperial). It is the least precise of the workshop measuring instruments — suitable only for rough measurement.'},
+{q:'Which statement about a 50-division Vernier vs a 20-division Vernier is CORRECT?',opts:['20-division is more precise because it has fewer confusing lines','50-division is more precise because more divisions give finer measurement','Both have the same least count of 0.05mm','The number of divisions does not affect precision'],ans:1,exp:'More Vernier divisions = more precision. 50-division (LC=0.02mm) > 20-division (LC=0.05mm). This is a frequent exam trap — students assume fewer divisions means simpler and therefore better.'},
+],
+mistakes:['Confusing micrometer LC (0.01mm) with Vernier LC (0.02mm) — micrometer is more precise.','Reading thimble scale only without adding the sleeve reading — total = sleeve + thimble.','Saying a 20-division Vernier is more precise than 50-division — more divisions = MORE precision, not less.','Using the feeler gauge for diameter measurement — it measures GAPS only.','Forgetting zero error correction — if instrument shows 0.02mm when closed, subtract 0.02 from all readings.'],
+tricks:['They ask "which has least count 0.05mm?" — students often say micrometer. Correct: 20-division Vernier.','Calculation: sleeve shows 5.5mm but thimble shows 47 — students add 47 directly. Must multiply 47 × 0.01 first.','They ask "what does a thread gauge measure?" — students confuse it with micrometer. Thread gauge measures PITCH, not diameter.','Question: "which instrument detects misalignment in rotating assemblies?" — many choose Vernier caliper. Correct: dial indicator.','They test "what is a feeler gauge used for?" with "measuring gap widths" AND "measuring diameters" as options — gap widths is correct.'],
+mnemonic:'📏 Precision order: "SVM" — Steel rule < Vernier caliper < Micrometer (smallest to biggest precision)\n🔢 Vernier reading: MSS = Main Scale + Slide (Vernier) scale\n⚙️ Micrometer parts: "Angry Snakes Like Trouble Running Fast" = Anvil, Spindle, sLeeve, Thimble, Ratchet, Frame'
+},
+
+{id:2,code:'T03',title:'Workshop Calculations & Measurement Accuracy',emoji:'🔢',color:'#A78BFA',
+questions:[
+{q:'Tolerance in engineering is defined as:',opts:['The actual measured size of a workpiece','The acceptable variation in a dimension = Upper Limit − Lower Limit','The minimum allowable size for a part','The error made during measurement'],ans:1,exp:'Tolerance = Upper Limit − Lower Limit. It is the DESIGNED allowable variation in a dimension — not an error or mistake. A part is acceptable if it falls anywhere within the tolerance range.'},
+{q:'A clearance fit means:',opts:['The shaft and hole have exactly the same size','The shaft is always smaller than the hole — a gap always exists','The shaft is always larger than the hole — force is needed to assemble','Either outcome is possible depending on the parts'],ans:1,exp:'Clearance fit: shaft is ALWAYS smaller than hole — a gap exists between the mating surfaces. Used for parts that need to move freely: bearings, pistons, sliding sleeves.'},
+{q:'An interference fit is used when:',opts:['Parts need to slide freely against each other','Parts must be permanently joined without fasteners by pressing the oversized shaft into the hole','Parts need precise positioning but not permanent assembly','There is a risk of misalignment during assembly'],ans:1,exp:'Interference fit: shaft is ALWAYS larger than hole — must be forced in (press fit). Creates a permanent joint. Used for gear hubs, bearings pressed onto shafts, and permanent assemblies.'},
+{q:'Calculate the spindle speed (N RPM) for machining a 40mm diameter bar at V = 25 m/min (π=3.14):',opts:['About 100 RPM','About 199 RPM','About 314 RPM','About 500 RPM'],ans:1,exp:'N = (1000 × V) / (π × D) = (1000 × 25) / (3.14 × 40) = 25000 / 125.6 ≈ 199 RPM. Always write the formula first in an exam, then substitute values clearly.'},
+{q:'A transition fit is one where:',opts:['The shaft is always smaller — clearance guaranteed','The shaft is always larger — interference guaranteed','Either clearance or interference may result — depends on actual sizes within tolerance','The fit changes with temperature'],ans:2,exp:'Transition fit: the actual sizes of shaft and hole overlap in tolerances, so the fit may be either clearance OR interference depending on where the actual parts fall within their respective tolerances.'},
+{q:'A shaft has limits of 50.00mm (max) and 49.95mm (min). The tolerance is:',opts:['50.00mm','49.95mm','0.05mm','99.95mm'],ans:2,exp:'Tolerance = Upper Limit − Lower Limit = 50.00 − 49.95 = 0.05mm. Always subtract the smaller value from the larger value.'},
+{q:'Systematic error in measurement is caused by:',opts:['Irregular human inconsistency in reading','Unpredictable environmental disturbances','A consistently faulty instrument or consistent zero error','Using two different operators for measurement'],ans:2,exp:'Systematic error: consistent, repeating error from the same source — usually a faulty or incorrectly calibrated instrument. It can be identified and corrected by calibration and applying a correction factor.'},
+{q:'Random error in measurement is best reduced by:',opts:['Using a better quality instrument','Calibrating the instrument more frequently','Taking multiple readings and calculating the average','Using only one skilled operator'],ans:2,exp:'Random errors are unpredictable and fluctuate around the true value. The best way to reduce their effect is to take multiple readings and average them — the random errors cancel out statistically.'},
+{q:'If hole limits are 50.10–50.15mm and shaft limits are 50.00–49.95mm, the type of fit is:',opts:['Interference fit','Transition fit','Clearance fit','Force fit'],ans:2,exp:'Hole minimum (50.10mm) is ALWAYS larger than shaft maximum (50.00mm) — so a gap ALWAYS exists. This is a clearance fit. Check: does a gap always exist? YES = clearance.'},
+{q:'In the cutting speed formula N = (1000 × V) / (π × D), what does V represent?',opts:['Spindle speed in RPM','Volume of material removed','Cutting speed of the tool in m/min','Voltage of the machine motor'],ans:2,exp:'V = cutting speed of the cutting tool in metres per minute (m/min). N = spindle speed in RPM. D = diameter of the workpiece in mm. The formula converts cutting speed to the required spindle rotation rate.'},
+{q:'As the workpiece diameter INCREASES (at the same cutting speed V), the required spindle speed N will:',opts:['Increase','Stay the same','Decrease','Double exactly'],ans:2,exp:'N = 1000V / (πD) — N is inversely proportional to D. Larger diameter = lower spindle speed needed (so the surface still moves at the same cutting speed). This prevents the tool from overheating.'},
+{q:'The rule for cutting speed and material hardness is:',opts:['Harder materials require higher cutting speed','Harder materials require lower cutting speed','Material hardness has no effect on cutting speed','Softer materials require lower cutting speed'],ans:1,exp:'Harder materials require LOWER cutting speed. If you machine at too high a speed on hard steel, the cutting tool overheats and wears rapidly. Softer materials (aluminium, brass) can be machined at higher speeds.'},
+{q:'Tolerance is different from error because:',opts:['They are the same — both describe measurement mistakes','Tolerance is DESIGNED allowable variation; error is an unintended MISTAKE','Tolerance only applies to holes; error only applies to shafts','Error is always larger than tolerance'],ans:1,exp:'Tolerance = intentionally designed acceptable variation (engineering decision). Error = unintended mistake during measurement or manufacturing. A part within tolerance is ACCEPTABLE even if it is not the exact nominal size.'},
+{q:'Calculate spindle speed for a 25mm diameter bar at V = 20 m/min (π=3.14):',opts:['255 RPM','509 RPM','127 RPM','1000 RPM'],ans:1,exp:'N = (1000 × 20) / (3.14 × 25) = 20000 / 78.5 ≈ 255 RPM. Be careful — 509 is what you get if you use π×D=50 (wrong — D is 25, not 50).'},
+{q:'Feed rate in machining refers to:',opts:['The rotational speed of the spindle in RPM','The distance the cutting tool moves per revolution of the workpiece (mm/rev)','The depth of cut measured in millimetres','The temperature of the cutting fluid'],ans:1,exp:'Feed = the distance the tool advances along the workpiece per revolution (mm/rev). Higher feed = faster material removal but rougher surface finish. Lower feed = slower removal but finer finish.'},
+],
+mistakes:['Confusing tolerance with error — tolerance is designed/planned; error is a mistake.','Using the wrong formula: N = 1000V/πD — substituting diameter in cm or m instead of mm.','Confusing clearance fit (gap) with interference fit (force) — always check: "does a gap always exist?"','Saying "systematic" error is caused by human inconsistency — that describes random error.','Calculating tolerance as upper limit + lower limit (addition) instead of upper − lower (subtraction).'],
+tricks:['Calculation: they give diameter in cm — you must convert to mm before using N=1000V/πD.','They describe an interference fit scenario but list "clearance fit" first in options — read carefully, don\'t rush.','"Tolerance ≠ error" is tested as a True/False or definition match — learn the distinction cold.','They ask which error type is "correctable" — systematic (yes, by calibration). Random errors cannot be individually corrected.','N=1000V/πD questions: check what unknown they want — sometimes they give N and ask for V or D.'],
+mnemonic:'📐 Fits → "CIA": Clearance (gap) · Interference (press) · trAnsition (either possible)\n⚡ Cutting speed formula: "One Thousand V over Pi D" → N = 1000V/(πD)\n🎯 Errors → Systematic = Same repeating source | Random = Irregular, use averages'
+},
+
+{id:3,code:'T04',title:'Bench Work & Fitting Shop',emoji:'🔨',color:'#3ECFA0',
+questions:[
+{q:'The tool used to cut EXTERNAL threads on a cylindrical rod is:',opts:['Tap','Reamer','Die','Drill bit'],ans:2,exp:'A DIE cuts external threads on rods/bolts. A TAP cuts internal threads inside holes (like a nut). Memory: T-I/D-O = Tap Inside, Die Outside.'},
+{q:'Tapping is the process of:',opts:['Cutting external threads on a rod using a die','Cutting internal threads inside a hole using a tap','Measuring the pitch of existing threads','Using a hammer to create impressions in metal'],ans:1,exp:'Tapping = cutting internal (female) threads inside a hole using a TAP tool. This creates the threaded hole that a bolt screws into. The three tapping stages: Taper tap → Second tap → Plug tap.'},
+{q:'The correct tapping sequence (3 stages) is:',opts:['Plug tap → Second tap → Taper tap','Taper tap → Plug tap → Second tap','Taper tap → Second tap → Plug tap','Second tap → Taper tap → Plug tap'],ans:2,exp:'Tapping sequence: (1) Taper tap — starts and guides the thread. (2) Second tap — continues cutting. (3) Plug tap — finishes to full depth. This staged approach prevents tap breakage.'},
+{q:'During filing, pressure should be applied on the:',opts:['Return stroke only','Both strokes equally','Forward stroke only','Neither stroke — let the file weight do the work'],ans:2,exp:'Apply pressure on the FORWARD stroke only — this is when the file cuts. On the return stroke, lift or drag lightly without pressure. Pressing backwards damages file teeth and produces no useful cutting.'},
+{q:'A centre punch is used to:',opts:['Measure hole depth','Create a small dent to guide the drill and prevent it from wandering','Mark lines on metal surfaces','Cut threads inside holes'],ans:1,exp:'Centre punch: creates a small conical dent at the exact drilling location. This dent guides the drill bit — without it, the bit wanders on the smooth metal surface and the hole ends up in the wrong position.'},
+{q:'Which of the following is a marking-out tool used as the precision reference surface?',opts:['Try square','Scriber','Surface plate','Marking gauge'],ans:2,exp:'The surface plate is the perfectly flat reference surface from which all measurements and markings are made. It must be kept clean and undamaged — never bang tools on it or leave it dirty.'},
+{q:'A scriber is used to:',opts:['Create drill-start dents on metal','Mark/scratch accurate lines on metal surfaces','Measure gap clearances','Check 90° angles on workpieces'],ans:1,exp:'A scriber has a sharp hardened point and is used to scratch (scribe) accurate layout lines on metal surfaces. It is NOT the same as a centre punch — scriber makes lines, punch makes dents.'},
+{q:'Dividers in a fitting shop are used to:',opts:['Check 90° angles of metal surfaces','Measure internal diameters','Scribe circles, arcs, and transfer distances on metal','Identify thread pitch and TPI'],ans:2,exp:'Dividers work like a compass on metal — both legs have sharp points. Used to scribe circles, arcs, step off equal distances along a line, and transfer measurements from one part to another.'},
+{q:'A hacksaw blade with MORE teeth per inch (TPI) produces:',opts:['A faster cut with less effort on thick metal','A smoother cut better suited to thin metal','A rougher cut but deeper penetration','No difference in cut quality'],ans:1,exp:'More TPI = finer, smoother cut — suitable for thin sheet metal, pipes, and small sections. Fewer TPI = aggressive, faster cut — for thick solid bars. Rule: at least 3 teeth must be in contact with the work at all times.'},
+{q:'The try square is used in a fitting shop to:',opts:['Measure internal thread depth','Scribe parallel lines at a fixed distance from an edge','Check and mark accurate 90° angles on workpieces','Draw circles and arcs on metal'],ans:2,exp:'A try square checks and marks accurate right angles (90°) on workpieces. It can also verify that a surface is truly square (flat and perpendicular). Essential for layout accuracy before cutting or machining.'},
+{q:'What is the function of the marking gauge?',opts:['Checks 90° angle accuracy','Scribes lines parallel to an edge at a set distance','Measures gap clearances between parts','Creates dents to guide drilling'],ans:1,exp:'A marking gauge consists of a beam with a scriber pin and an adjustable fence. Set the fence distance from the pin, then run it along the edge to scribe a line parallel to that edge at a precise distance.'},
+{q:'To cut a thread on the outside of a bolt/rod, you would use:',opts:['A tap and tap wrench','A die and die stock','A centre punch and hammer','A reamer and drill press'],ans:1,exp:'A die (held in a die stock) is used to cut external threads on rods. The die stock gives the leverage needed to turn the die while keeping it perpendicular to the rod axis.'},
+{q:'The ball-peen hammer is used in metalwork for:',opts:['Driving nails into wood','Metalwork tasks: driving chisels, punches, and riveting','Cutting metal with chisel action','Measuring and marking metal surfaces'],ans:1,exp:'Ball-peen hammer: the flat face drives chisels and punches; the rounded ball-peen end is used for riveting and peening. NOT for driving nails (that\'s a claw hammer — for carpentry/joinery).'},
+{q:'Which tool smooths and shapes metal surfaces by abrasion?',opts:['Cold chisel','Ball-peen hammer','File','Hacksaw'],ans:2,exp:'A file removes small amounts of metal by abrasion to smooth surfaces, remove burrs, achieve precise sizes, or shape profiles. Available in different cuts (bastard, second, smooth) and profiles (flat, round, half-round, triangular).'},
+{q:'A cold chisel differs from a wood chisel in that:',opts:['A cold chisel is used for wood; wood chisel for metal','A cold chisel is used for metal; wood chisel is for wood only','They are identical tools with different names','A cold chisel is used with a screwdriver, not a hammer'],ans:1,exp:'Cold chisel = for metal: cutting, chipping, and shearing cold metal when struck with a hammer. Wood chisel = for wood only. Using a wood chisel on metal will damage it. NEVER mix them up.'},
+],
+mistakes:['Swapping tap and die — TAP = internal (nut), DIE = external (bolt/rod). This is the #1 bench work exam trap.','Applying filing pressure on the return stroke — damages teeth and produces no cut.','Confusing scriber (scratches lines) with centre punch (makes dents). They look similar but serve different purposes.','Forgetting the 3-stage tapping sequence — many students only know taper and plug, missing the second tap.','Saying ball-peen hammer is for nails — it is for metalwork. Claw hammer is for nails.'],
+tricks:['They describe a nut (internal thread) and ask which tool cuts it — students may answer "die." Always: nut=internal=TAP.','They ask what comes FIRST in tapping — taper tap. Some students write plug tap first.','Scriber vs centre punch question: they describe "making a line" and include centre punch as an option — scriber makes lines.','They ask "what is the surface plate used for?" — students say "to measure thickness" but correct answer is "reference surface for marking out."','Filing question: they ask about return stroke — many students say "light pressure" but correct answer is "no pressure/lift."'],
+mnemonic:'🔩 Thread cutting → "T-I / D-O": Tap = Inside (nut) | Die = Outside (bolt)\n🗡️ Tapping order: Taper → Second → Plug (T.S.P. — Three Steps Perfect)\n📌 Marking tools — "SSCDT": Surface plate · Scriber · Centre punch · Dividers · Try square\n🔨 Filing: "Forward with Force, Back with Ease"'
+},
+
+{id:4,code:'T05',title:'Machine Tools & Machining Operations',emoji:'⚙️',color:'#F5C55A',
+questions:[
+{q:'In a centre lathe, which component ROTATES during a turning operation?',opts:['Cutting tool','Tailstock','Workpiece (held in the chuck)','Carriage'],ans:2,exp:'In a lathe, the WORKPIECE rotates while the cutting tool moves linearly. This is the opposite of a shaper where the TOOL moves. "Lathe = Work rotates" — this is one of the most tested facts in machine tools.'},
+{q:'The headstock of a centre lathe:',opts:['Supports the free end of the workpiece and holds the drill chuck','Houses the motor, drive system, and spindle speed controls','Holds the cutting tool for turning operations','Moves the cutting tool along the length of the workpiece'],ans:1,exp:'Headstock: houses the motor, gearbox, and spindle — the power source of the lathe. It also holds the chuck (which grips the workpiece). Located on the LEFT side of the lathe bed.'},
+{q:'The tailstock of a centre lathe is used to:',opts:['Drive the spindle and workpiece rotation','Hold and feed the cutting tool automatically','Support the free end of long workpieces and hold the drill chuck for drilling','Engage the lead screw for thread cutting'],ans:2,exp:'Tailstock: located on the RIGHT of the lathe bed. Supports the unsupported end of long workpieces (using a live or dead centre). Also holds the drill chuck for drilling operations on the lathe.'},
+{q:'Which lathe operation produces a FLAT END on a workpiece?',opts:['Turning','Boring','Knurling','Facing'],ans:3,exp:'Facing makes the end face of the workpiece flat and perpendicular to its axis. The cutting tool moves across the face (radially). Turning reduces the outer diameter. These are different operations.'},
+{q:'Knurling as a lathe operation is performed to:',opts:['Cut screw threads onto the workpiece','Produce a rough, grip-enhancing pattern on the surface','Enlarge an existing internal hole','Create a tapered (cone) surface on the workpiece'],ans:1,exp:'Knurling presses a grid pattern (straight, diagonal, or diamond) onto the workpiece surface to create a rough texture for grip. Used on handles, knobs, adjustment dials, and machine controls.'},
+{q:'In a shaper machine, what MOVES during the cutting operation?',opts:['The workpiece oscillates','The cutting tool reciprocates (moves back and forth)','The cutter head rotates','The bed tilts to angle the cut'],ans:1,exp:'Shaper: the TOOL reciprocates (back and forth) while the workpiece remains stationary. Cutting occurs only on the FORWARD stroke. Used for cutting flat surfaces, keyways, slots, and grooves.'},
+{q:'A device that guides the cutting tool AND holds the workpiece is called:',opts:['Fixture','Chuck','Jig','Vice'],ans:2,exp:'A JIG both guides the cutting tool (usually via drill bushings) AND holds/locates the workpiece. A FIXTURE only holds and locates the workpiece — it provides NO tool guidance. JIG GUIDES. FIXture FIXes.'},
+{q:'Which machine operation enlarges and FINISHES a previously drilled hole to an exact size?',opts:['Drilling','Reaming','Countersinking','Tapping'],ans:1,exp:'Reaming: a reamer is a precision multi-fluted tool that enlarges a drilled hole by a small amount (0.1–0.3mm) and produces a smooth, accurately sized finish. Drilling only makes the initial hole — reaming finishes it.'},
+{q:'Countersinking creates:',opts:['A flat-bottomed enlargement at the hole entrance so a bolt head sits flush','A conical recess at the hole entrance so a countersunk screw head sits flush','An internal thread inside the hole','A precision-finished hole of exact diameter'],ans:1,exp:'Countersinking creates a CONICAL (angled) recess at the hole entrance — so a flat-head or countersunk screw sits flush with the surface. Compare to counterboring, which creates a FLAT-bottomed recess.'},
+{q:'In milling, which component rotates while the workpiece is fed into it?',opts:['The workpiece on the table','The vise holding the workpiece','The cutter (milling cutter)','The column of the milling machine'],ans:2,exp:'In milling, the CUTTER rotates while the workpiece (clamped to the table) is fed into the rotating cutter. Used for flat surfaces, profiles, slots, gears, and pockets.'},
+{q:'The lead screw on a centre lathe is used for:',opts:['Driving the workpiece rotation speed','Automatic feed for thread cutting operations','Cooling the cutting tool during machining','Holding the workpiece from the tailstock end'],ans:1,exp:'The lead screw drives the carriage at a precise ratio to the spindle rotation — essential for screw cutting/threading operations where exact pitch must be maintained. The feed rod handles regular turning.'},
+{q:'What is the difference between boring and turning on a lathe?',opts:['They are identical operations with different names','Turning reduces the OUTER diameter; boring enlarges an INTERNAL hole','Turning is for facing; boring is for external profiles','Boring uses the tailstock; turning uses the headstock only'],ans:1,exp:'Turning reduces the outside (external) diameter of the workpiece. Boring enlarges an existing internal hole from the inside. Both use the same lathe but the tool position and movement differ.'},
+{q:'A fixture differs from a jig in that:',opts:['A fixture guides the tool; a jig only holds the work','A fixture only holds/locates the work; a jig also guides the cutting tool','They are interchangeable — both guide tools and hold workpieces','A jig is permanent; a fixture is temporary'],ans:1,exp:'JIG = guides tool + holds workpiece. FIXTURE = holds/locates workpiece ONLY — no tool guidance. Jigs are used for drilling (drill bushings guide the bit). Fixtures are used on milling and turning machines.'},
+{q:'During a shaper operation, cutting occurs on which stroke?',opts:['Return stroke only','Both strokes equally','Forward stroke only','Neither — the table moves, not the tool'],ans:2,exp:'The shaper cuts on the FORWARD stroke. The return stroke is idle (the tool clears the surface). Similar to filing — forward with force, back with ease.'},
+{q:'Taper turning on a lathe produces:',opts:['A perfectly cylindrical external surface','A cone-shaped (tapered) surface where diameter changes along the length','A flat end face perpendicular to the axis','A knurled grip surface on the workpiece'],ans:1,exp:'Taper turning produces a conical surface — the diameter changes progressively along the length of the workpiece. Achieved by offsetting the tailstock, using a taper turning attachment, or setting the compound slide.'},
+],
+mistakes:['Saying the TOOL rotates in a lathe — the WORKPIECE rotates (chuck + workpiece). The tool moves linearly.','Confusing jig (guides tool + holds work) with fixture (holds work only) — this distinction is a guaranteed exam question.','Mixing up countersinking (conical recess) and counterboring (flat-bottomed recess).','Saying reaming and drilling are the same — drilling makes the initial hole; reaming finishes it to exact size.','Confusing lead screw (thread cutting) with feed rod (normal turning automatic feed).'],
+tricks:['They describe a shaper and ask "what rotates?" — nothing rotates in a shaper. The tool reciprocates (back and forth).','Jig/fixture question with "chuck" and "vice" as options — both hold work but neither guides the tool like a jig.','Lathe operation question: "facing" and "turning" both use a cutting tool moving across the workpiece — but facing goes across the face (end), turning goes along the length.','They ask about "which machine uses reciprocating tool motion?" — shaper, not lathe or milling.','Reaming vs drilling: "which operation finishes a hole to exact size?" — students choose drilling. Correct: reaming.'],
+mnemonic:'⚙️ What MOVES in each machine: "L-W, S-T, M-C, D-B" = Lathe:Workpiece · Shaper:Tool · Milling:Cutter · Drill:Bit spins+plunges\n🔧 Jig vs Fixture: "JIG Guides. FIXture FIXes."\n🏭 Lathe operations: "TFKBT" = Turning · Facing · Knurling · Boring · Threading'
+},
+
+{id:5,code:'T06',title:'Engineering Materials',emoji:'🔬',color:'#E8A020',
+questions:[
+{q:'Ferrous metals are metals that:',opts:['Contain copper as their main element','Contain iron (Fe) as a primary component','Are non-magnetic in all conditions','Are lightweight and corrosion resistant'],ans:1,exp:'Ferrous = from Latin "ferrum" (iron). Ferrous metals contain iron: mild steel, high carbon steel, cast iron, stainless steel. Non-ferrous metals (aluminium, copper, brass) contain no iron.'},
+{q:'Brass is an alloy of:',opts:['Copper and tin','Aluminium and zinc','Copper and zinc','Iron and carbon'],ans:2,exp:'Brass = Copper (Cu) + Zinc (Zn). Bronze = Copper (Cu) + Tin (Sn). This swap is the #1 engineering materials exam trap in Nigeria. The Bronze Age was the TIN age — use this to remember Bronze=Cu+Tin.'},
+{q:'As the carbon content of steel INCREASES:',opts:['Hardness decreases, ductility increases','Hardness increases, but brittleness also increases','Both hardness and ductility increase equally','Carbon content does not affect steel properties'],ans:1,exp:'More carbon = harder but more brittle. Mild steel (0.1–0.3%C) = soft, ductile, weldable. High carbon steel (0.6–1.4%C) = hard, brittle. Cast iron (2–4%C) = very hard, very brittle.'},
+{q:'Mild steel typically has a carbon content of:',opts:['0.6–1.4%','2–4%','0.1–0.3%','4–6%'],ans:2,exp:'Mild steel = 0.1–0.3% carbon. It is soft, ductile, and easily welded — used for pipes, structural sections, car bodies, general fabrication. High carbon steel (0.6–1.4%) is used for cutting tools.'},
+{q:'The heat treatment process that involves heating steel and COOLING IT SLOWLY INSIDE A FURNACE is:',opts:['Hardening','Tempering','Normalising','Annealing'],ans:3,exp:'Annealing = heat to critical temperature → cool slowly INSIDE the furnace. This softens the metal and relieves internal stress. It is the SLOWEST cooling method, producing the softest result.'},
+{q:'Normalising differs from annealing in that normalising involves cooling:',opts:['In oil or water (quenching)','Inside the furnace (very slow)','In still air outside the furnace (medium speed)','In liquid nitrogen (rapid)'],ans:2,exp:'Normalising = cool in STILL AIR outside the furnace. This is faster than annealing (furnace), producing a slightly harder, more uniform grain structure. Used to relieve machining stresses and improve toughness.'},
+{q:'Tempering is performed AFTER hardening in order to:',opts:['Make the steel even harder','Reduce brittleness and restore some toughness while retaining most hardness','Soften the steel completely back to its original state','Apply a corrosion-resistant coating'],ans:1,exp:'Hardening makes steel hard but very brittle. Tempering (reheating to 200–300°C then cooling) REDUCES brittleness and restores toughness — without completely removing the hardness gained. Hardening + Tempering = the complete process.'},
+{q:'Quenching in the hardening process refers to:',opts:['Slow cooling in a furnace','Cooling in still air','Rapid cooling in water or oil','Reheating after initial cooling'],ans:2,exp:'Quenching = rapidly cooling the heated steel in water (more severe) or oil (less severe). This rapid cooling "traps" the hard martensite crystal structure in steel — producing maximum hardness.'},
+{q:'The property that describes a metal\'s ability to be drawn into a wire is:',opts:['Malleability','Brittleness','Ductility','Elasticity'],ans:2,exp:'Ductility = ability to be DRAWN into wires. Malleability = ability to be HAMMERED/ROLLED into sheets. Both involve permanent deformation without fracture, but in different modes.'},
+{q:'Cast iron has a carbon content of approximately:',opts:['0.1–0.3%','0.6–1.4%','2–4%','5–8%'],ans:2,exp:'Cast iron = 2–4% carbon. Very high carbon makes it extremely hard and wear-resistant but also VERY brittle — it fractures suddenly under impact. Used for engine blocks, machine beds, and pipe fittings (all compression-loaded).'},
+{q:'Malleability is the property describing a metal\'s ability to:',opts:['Return to original shape after deformation','Be drawn into long wires without fracturing','Be hammered or rolled into sheets without fracturing','Resist indentation and scratching'],ans:2,exp:'Malleability = ability to be permanently deformed by compressive force (hammered, rolled, pressed) into flat sheets. Gold and aluminium are highly malleable. Lead is also malleable but not ductile.'},
+{q:'Which heat treatment cools the fastest and produces the HARDEST result?',opts:['Annealing (furnace cooled)','Normalising (air cooled)','Quenching (water or oil cooled)','Tempering (reheated then cooled)'],ans:2,exp:'Cooling speed hierarchy: Quench (water/oil — fastest) → Air (normalising) → Furnace (annealing — slowest). Fastest cooling = hardest result. Memory: "Q-A-F" = Quench > Air > Furnace.'},
+{q:'Bronze is an alloy of:',opts:['Copper and zinc','Copper and tin','Aluminium and tin','Iron and carbon'],ans:1,exp:'Bronze = Copper (Cu) + Tin (Sn). This was the defining material of the Bronze Age — the tin age. Brass = Cu+Zinc. NEVER confuse these. If you remember "Bronze Age = Tin age," you will never swap them.'},
+{q:'The property toughness describes:',opts:['Resistance to surface scratching','Tendency to fracture without deformation','Ability to absorb impact energy without fracturing','Ability to return to original shape after loading'],ans:2,exp:'Toughness = ability to absorb impact energy WITHOUT fracturing. Tough materials deform (bend) but don\'t break. Contrast with brittleness = fractures suddenly without prior deformation (e.g. cast iron, glass).'},
+{q:'High carbon steel (0.6–1.4% carbon) is used for:',opts:['Car body panels and structural frames','Cutting tools, springs, and blades','Electrical wiring and cables','Engine block castings'],ans:1,exp:'High carbon steel\'s high hardness makes it ideal for cutting tools (drills, files, chisels), springs (needs to recover elasticity), and blades (knives, saws). Mild steel is for general structural work.'},
+],
+mistakes:['Swapping Brass (Cu+Zn) and Bronze (Cu+Sn) — the single most common materials exam error.','Saying tempering increases hardness — it REDUCES hardness (slightly) to add toughness.','Confusing annealing (furnace cooled) and normalising (air cooled) — they both soften but cool differently.','Saying "more carbon = more ductile" — it\'s the opposite. More carbon = LESS ductile, MORE brittle.','Saying cast iron is tough — it is hard and wear-resistant but BRITTLE (fractures without bending).'],
+tricks:['They ask "which cooling method produces maximum hardness?" — students say furnace. Correct: quenching (water/oil).','Question: "which has 2–4% carbon?" with "mild steel" as first option — mild steel is 0.1–0.3%. Cast iron is 2–4%.','Tempering question: "which treatment reduces brittleness after hardening?" — students answer "annealing." Correct: tempering.','Brass/bronze: they describe ancient coinage and ask the material — the Bronze Age used Cu+Tin (bronze), not Cu+Zinc (brass).','They include "elasticity" and "toughness" in the same question — elasticity = spring back; toughness = absorb impact without fracturing.'],
+mnemonic:'⚗️ Brass vs Bronze: "BrASS = Copper + Zinc · BronZe = Copper + Tin (Bronze Age = TIN age)"\n🔥 Heat treatments: "HTAN" = Hardening · Tempering · Annealing · Normalising\n❄️ Cooling speeds (fastest→slowest): Quench → Air → Furnace\n💪 Properties: Ductility=wire · Malleability=sheet · Hardness=scratch resist · Toughness=absorb impact'
+},
+
+{id:6,code:'T07',title:'Basic Electricity & Electrical Concepts',emoji:'⚡',color:'#3ECFA0',
+questions:[
+{q:'Ohm\'s Law states that:',opts:['Current is directly proportional to resistance','Power equals voltage minus current','Voltage is directly proportional to current at constant resistance (V = IR)','Resistance equals voltage plus current'],ans:2,exp:'Ohm\'s Law: V = IR. At constant resistance, voltage is directly proportional to current. Double the voltage = double the current. Derived: I = V/R (find current) and R = V/I (find resistance).'},
+{q:'A 12V battery is connected to a 4Ω resistor. The current flowing is:',opts:['48A','0.33A','3A','16A'],ans:2,exp:'I = V/R = 12/4 = 3A. Always identify what formula to use → identify the unknown → substitute → calculate. Never guess.'},
+{q:'Two resistors 6Ω and 3Ω are connected in PARALLEL. The total resistance is:',opts:['9Ω','4.5Ω','2Ω','18Ω'],ans:2,exp:'1/R_T = 1/6 + 1/3 = 1/6 + 2/6 = 3/6 → R_T = 6/3 = 2Ω. Parallel R_T is ALWAYS less than the smallest individual resistor. Don\'t forget the FINAL reciprocal step!'},
+{q:'In a SERIES circuit, current behaviour is:',opts:['Current divides at each component','Current is zero in components far from the source','Current is the same throughout all components','Current is proportional to each component\'s resistance'],ans:2,exp:'Series circuit: same current flows through every component (there is only ONE path). Voltage divides proportionally across each component (V=IR, more R = more V across it).'},
+{q:'In a PARALLEL circuit, which quantity is the same across all branches?',opts:['Current','Resistance','Power','Voltage'],ans:3,exp:'Parallel circuit: voltage is the SAME across all branches (every branch is directly connected to the supply). Current DIVIDES between branches inversely proportional to resistance.'},
+{q:'The frequency of AC mains supply in Nigeria is:',opts:['60 Hz','25 Hz','50 Hz','100 Hz'],ans:2,exp:'Nigeria uses 50 Hz, 230V AC (same as UK and most of Africa/Europe). The USA uses 60 Hz, 120V. Writing 60 Hz in a Nigerian exam is a definite mark loss.'},
+{q:'Calculate the power consumed by a 6Ω resistor with 3A flowing through it:',opts:['18W','2W','54W','0.5W'],ans:2,exp:'P = I²R = 3² × 6 = 9 × 6 = 54W. Alternatively P = VI = IR × I = 3×6 × 3 = 54W. P=I²R is most efficient when you have I and R.'},
+{q:'What is the voltage across a 10Ω resistor in a series circuit with 24V source and another 2Ω resistor?',opts:['24V','2V','20V','22V'],ans:2,exp:'R_T = 10+2=12Ω. I = 24/12 = 2A. V across 10Ω = IR = 2×10 = 20V. Voltage divides proportionally in series.'},
+{q:'Alternating current (AC) differs from direct current (DC) in that:',opts:['AC only flows in one direction permanently','DC reverses direction periodically at a fixed frequency','AC reverses direction periodically; DC flows in one direction only','They are identical — the names are just regional conventions'],ans:2,exp:'AC alternates direction at a fixed frequency (50Hz in Nigeria = 50 complete cycles per second). DC flows in one constant direction (batteries, solar cells, rectified power supplies).'},
+{q:'A lamp rated 60W is connected to 240V. What current does it draw?',opts:['0.1A','0.25A','14400A','4A'],ans:1,exp:'I = P/V = 60/240 = 0.25A. Use P=VI rearranged: I=P/V. Always watch the units — power in Watts, voltage in Volts, current in Amperes.'},
+{q:'Three resistors 10Ω, 20Ω, and 30Ω in SERIES. Total resistance is:',opts:['5.45Ω','60Ω','3600Ω','6000Ω'],ans:1,exp:'Series: R_T = R1+R2+R3 = 10+20+30 = 60Ω. Simple addition — no reciprocals needed for series.'},
+{q:'What is the source of AC mains electricity supply in Nigeria?',opts:['Large dry cell batteries','Solar panels only','Generators and the national grid (NEPA/PHCN)','Fuel cells in power stations'],ans:2,exp:'AC mains electricity is generated by alternating generators (at power stations) and distributed through the national grid. Nigeria\'s grid operates at 50Hz, 330kV/132kV transmission, stepped down to 240V for homes.'},
+{q:'Adding more resistors in PARALLEL to a circuit:',opts:['Increases total resistance','Decreases total resistance','Has no effect on total resistance','Increases voltage across all branches'],ans:1,exp:'More parallel branches = more paths for current = LOWER total resistance. The total resistance of a parallel combination is always LESS than the smallest individual resistor.'},
+{q:'Electrical energy (kWh) is calculated as:',opts:['Power (kW) × Voltage (V)','Power (kW) × Time (hours)','Current (A) × Voltage (V)','Resistance (Ω) × Time (hours)'],ans:1,exp:'Energy (kWh) = Power (kW) × Time (hours). This is what your NEPA meter measures and what you pay for. Power (W) = rate of energy use. Energy = power × duration.'},
+{q:'What happens in a series circuit when ONE component fails (open circuits)?',opts:['Other components continue working normally','The entire circuit stops working — all current stops','Only components after the fault stop working','Voltage increases across all other components'],ans:1,exp:'Series circuit: ONE path for current. If that path breaks (one component fails open), current stops everywhere — ALL components go off. (Classic old-style Christmas lights — one bulb fails, all go off.)'},
+],
+mistakes:['Forgetting the final reciprocal in parallel resistance — students get 1/R_T = 3/6 but write 3/6 as the answer instead of inverting to get 2Ω.','Writing 60Hz for Nigeria — Nigeria uses 50Hz. USA is 60Hz.','Confusing what is "same" in each circuit type: series = same CURRENT; parallel = same VOLTAGE.','Using P=VI when given I and R — use P=I²R directly to avoid the extra step.','Mixing up power (Watts, rate) with energy (kWh, total over time) — NEPA charges for energy not power.'],
+tricks:['They ask "which quantity is the same in a parallel circuit?" — students say current. Correct: VOLTAGE.','Calculation: they give the lamp wattage and ask for current — I=P/V not I=P×V.','A question may mention "NEPA frequency" — this is 50Hz. If 60Hz is an option, it is wrong for Nigeria.','They combine series AND parallel (mixed circuit) — identify which resistors are in series and which in parallel before calculating.','Power formula: three versions (P=VI, P=I²R, P=V²/R) — choose the one that matches the given data.'],
+mnemonic:'⚡ Ohm\'s Law triangle: V on top, I and R below. Cover the unknown → V=IR · I=V/R · R=V/I\n🛣️ Circuits: Series = "one road" (same current) | Parallel = "many roads" (same voltage)\n🇳🇬 Nigeria AC = 50Hz, 230V. "NEPA is AC. Torch battery is DC."'
+},
+
+{id:7,code:'T08',title:'Woodworking (Carpentry & Joinery)',emoji:'🪵',color:'#A78BFA',
+questions:[
+{q:'Hardwood trees are classified as:',opts:['Coniferous (evergreen trees that produce cones)','Deciduous (trees that shed their leaves seasonally)','Only trees found in tropical regions','Always denser and harder than all softwoods'],ans:1,exp:'Hardwood = DECIDUOUS trees (shed leaves seasonally). Softwood = CONIFEROUS trees (evergreen, cone-bearing). This is a BOTANICAL classification — not about actual hardness. Balsa is a hardwood botanically but is physically very soft!'},
+{q:'Balsa wood is classified as a HARDWOOD because:',opts:['It is physically hard and dense','It is found only in tropical forests','It comes from a deciduous (leaf-shedding) tree','It has high carbon content'],ans:2,exp:'Balsa is classified as hardwood because its tree (Ochroma pyramidale) is deciduous — it sheds its leaves. Classification is about TREE TYPE, not density. This is the #1 woodworking exam trap.'},
+{q:'Seasoning of timber means:',opts:['Applying varnish or paint to protect the wood surface','Controlled drying of timber to reduce moisture content and prevent future defects','Cutting timber to standard sizes for sale','Treating timber with chemicals to prevent insect attack'],ans:1,exp:'Seasoning = controlled removal of moisture from freshly felled timber. Unseasoned (green) timber warps, shrinks, cracks, and is weaker. Seasoning stabilises the timber before use.'},
+{q:'Kiln seasoning differs from air seasoning in that kiln seasoning is:',opts:['Slower and cheaper but produces better results','Faster, more controlled, but more expensive than air seasoning','Identical in outcome but uses electricity instead of sun','Only suitable for softwoods, not hardwoods'],ans:1,exp:'Kiln seasoning: faster (days to weeks) in a controlled oven, expensive but consistent. Air seasoning: slower (1–5 years) outdoors stacked in air, cheap but uncontrolled and can take years.'},
+{q:'The STRONGEST woodworking joint due to its interlocking geometry is:',opts:['Butt joint','Lap joint','Mitre joint','Dovetail joint'],ans:3,exp:'The dovetail joint is the strongest because its wedge-shaped interlocking fingers are SELF-LOCKING — they resist pulling apart in tension. Used for drawer boxes and high-quality cabinet corners.'},
+{q:'In a mortise and tenon joint:',opts:['The mortise is the projecting tongue; the tenon is the receiving slot','The tenon is the projecting tongue; the mortise is the receiving slot/hole','Both parts are identical with the same name','The joint is held by rivets through both pieces'],ans:1,exp:'Tenon = the TONGUE (projecting piece). Mortise = the MOUTH/HOLE (receiving slot). Memory: "The Tenon is the Tongue — it goes INTO the Mortise Mouth." Students frequently swap these.'},
+{q:'A rip saw is used to:',opts:['Cut across the wood grain','Cut along the wood grain (with the grain direction)','Make fine, accurate joinery cuts','Smooth the surface of rough timber'],ans:1,exp:'Rip saw: cuts ALONG the grain (ripping the wood fibres apart lengthwise). Cross-cut saw: cuts ACROSS the grain. Tenon saw: fine-tooth saw for accurate joinery cuts (mortise, tenon, dovetail). Different teeth angles for different grain directions.'},
+{q:'A mitre joint involves:',opts:['Both pieces cut at 90° and joined flat','Both pieces cut at 45° so the total angle of the joint is 90°','One piece having a groove and the other a tongue','The joint being secured with wooden dowel pegs'],ans:1,exp:'A mitre joint: each piece is cut at 45° — when joined they form a 90° corner. Used for picture frames, door frames, and skirting boards where a neat, grain-matched corner is needed. Total angle = 45° + 45° = 90°.'},
+{q:'A "shake" in timber refers to:',opts:['A crack or split running along the grain of the wood','Warping of the board across its width','A knot caused by a branch growth point','Deliberate seasoning marks made in the sawmill'],ans:0,exp:'A shake is an internal crack/split in timber, usually running along or between the growth rings. Caused by stress during tree growth or rapid drying. Shakes weaken timber and must be cut out before use.'},
+{q:'Iroko is an example of a:',opts:['Softwood from a coniferous tree','Synthetic engineered timber','Hardwood from a deciduous tree common in Nigeria','Treated softwood used for roofing only'],ans:2,exp:'Iroko is a Nigerian/West African hardwood (deciduous tree) — strong, durable, and used for heavy furniture, church pews, and flooring. Other Nigerian hardwoods: Mahogany, Teak, Opepe. Pine = softwood.'},
+{q:'Which saw is used for making fine, accurate joinery cuts such as tenons and mitres?',opts:['Rip saw','Cross-cut saw','Tenon saw','Panel saw'],ans:2,exp:'Tenon saw: short, rigid blade with many fine teeth (12–14 TPI) and a stiffening back rib. Designed for precision joinery cuts — mortise and tenon shoulders, mitre cuts, dovetail work.'},
+{q:'Knots in timber are caused by:',opts:['Poor drying technique during seasoning','Branch growth points within the tree trunk','Chemical treatment marks','Saw blade marks during cutting'],ans:1,exp:'Knots are hard, dense spots in timber where branches grew from the main trunk. They interrupt the grain pattern, make the wood difficult to work, and can create weak points or gaps if the knot falls out.'},
+{q:'The main advantage of kiln seasoning over air seasoning is:',opts:['Kiln seasoning is cheaper and produces more natural results','Kiln seasoning is faster and allows controlled moisture content specification','Air seasoning is always better for high-quality hardwoods','Both methods take the same time — the only difference is equipment cost'],ans:1,exp:'Kiln seasoning advantages: FAST (days-weeks vs years for air), CONTROLLED (you set exact moisture content), and CONSISTENT (unaffected by weather). Disadvantage: expensive equipment and energy use.'},
+{q:'In woodworking, a plane is used to:',opts:['Mark parallel lines on the wood surface','Cut curved profiles in wood','Smooth and trim wood surfaces to accurate dimensions','Check 90° angles on joints'],ans:2,exp:'A hand plane removes thin shavings from wood surfaces to make them flat, smooth, and accurately dimensioned. Types: jack plane (rough work), try plane (flattening), smoothing plane (final finish), shoulder plane (joints).'},
+{q:'A lap joint is made by:',opts:['Cutting both pieces at 45° and gluing them face-to-face','Removing half the thickness from each piece at the overlap, then joining them','Making a tongue-and-groove in each piece','Drilling through both pieces and using a wooden dowel'],ans:1,exp:'Lap joint: each piece has half its thickness removed (halved) where they overlap. The two halved sections fit together flush. Used for simple frame corners and overlapping structural members.'},
+],
+mistakes:['"Hardwood is always physically harder than softwood" — Balsa is a hardwood (deciduous) but is soft. Classification = tree biology, not density.','Saying seasoning = varnishing or treating — seasoning = controlled DRYING only.','Mortise = hole (female), Tenon = tongue (male). Swapping these loses guaranteed marks.','Saying rip saw cuts across the grain — rip saw = ALONG the grain. Cross-cut saw = ACROSS the grain.','Confusing kiln (fast, expensive) with air (slow, cheap) seasoning benefits.'],
+tricks:['"Balsa is a softwood because it is physically soft" — FALSE. Balsa = hardwood (deciduous). This is the #1 woodworking trap.','They ask "which is the strongest joint?" with mortise-and-tenon as an option — strongest is DOVETAIL (self-locking geometry).','Mortise/tenon question: they describe creating the "receiving hole" — that is the MORTISE, not the tenon.','Mitre joint angle question: they say "each piece is cut at 90°" — WRONG. Each piece is cut at 45° (total 90°).','They describe Iroko or Mahogany and ask "hardwood or softwood?" — know Nigerian hardwood examples by name.'],
+mnemonic:'🌳 Tree type: "Hardwood = Has shed leaves (deciduous)" | "Softwood = Stays green (coniferous)"\n🔩 Mortise and Tenon: "Tenon = Tongue (goes IN). Mortise = Mouth (receives it)."\n💪 Strongest joint = Dovetail (self-locking wedge shape)\n🏆 Joints memory: MDL-M = Mortise-tenon · Dovetail · Lap · Mitre'
+},
+
+{id:8,code:'T09',title:'Welding & Fabrication',emoji:'🔥',color:'#F0616D',
+questions:[
+{q:'The oxy-acetylene flame type recommended for welding MILD STEEL is:',opts:['Oxidising flame','Carburising (reducing) flame','Neutral flame','Feathered flame'],ans:2,exp:'Neutral flame (1:1 O₂:C₂H₂ ratio): balanced — no excess of either gas. Standard for welding mild steel. Oxidising flame burns/oxidises steel. Carburising flame adds carbon — used for hard surface deposits.'},
+{q:'An oxidising oxy-acetylene flame has:',opts:['Equal amounts of oxygen and acetylene','Excess acetylene over oxygen','Excess oxygen over acetylene','No visible inner cone'],ans:2,exp:'Oxidising flame = excess O₂. Shorter, hissing flame. Good for brass and bronze welding (the excess oxygen creates a protective oxide film). NEVER use on steel — it oxidises the weld and makes it porous.'},
+{q:'Gas pockets trapped inside a weld bead are called:',opts:['Undercutting','Slag inclusion','Spatter','Porosity'],ans:3,exp:'Porosity = gas bubbles/pockets INSIDE the weld metal. Caused by moisture, contamination, or dirty base metal releasing gas during welding. Results in a weak, porous weld that fails under load.'},
+{q:'Undercutting as a welding defect is:',opts:['Gas pockets trapped inside the weld bead','A groove formed along the edge of the weld due to excessive current or travel speed','Non-metallic slag particles trapped inside the weld','Incomplete bonding between weld and base metal'],ans:1,exp:'Undercutting = groove/notch running ALONGSIDE (at the edge of) the weld bead on the base metal. Caused by excessive current or travel speed melting away the base metal at the weld toe. Creates a stress concentration point.'},
+{q:'SMAW stands for:',opts:['Surface Metal Arc Welding','Shielded Metal Arc Welding','Standard Manual Arc Welding','Semi-Metal Arc Welding'],ans:1,exp:'SMAW = Shielded Metal Arc Welding. Also known as "stick welding" or MMA (Manual Metal Arc). Uses a coated consumable electrode — the coating provides shielding gas and slag to protect the weld pool.'},
+{q:'The flux coating on a SMAW electrode serves to:',opts:['Conduct more electricity to improve arc stability','Provide filler metal for the weld joint','Melt to generate shielding gas and protective slag over the weld pool to prevent oxidation','Cool the base metal to prevent distortion'],ans:2,exp:'Electrode flux coating melts during welding to: (1) generate shielding gas that displaces atmospheric oxygen and nitrogen, and (2) form a slag layer that floats on the weld pool — both protecting the molten metal from oxidation.'},
+{q:'Which joining process uses NO heat and creates a permanent mechanical joint?',opts:['Gas welding (oxy-acetylene)','Riveting','SMAW arc welding','Seam welding'],ans:1,exp:'Riveting = cold process, no heat. Metal rivets are inserted through aligned holes and deformed to lock the joint. Used in aircraft structures, bridges, and sheet metal work. Welding uses heat; riveting does not.'},
+{q:'Slag inclusion as a welding defect is caused by:',opts:['Too much current melting the base metal','Insufficient current preventing fusion','Failure to remove slag between passes in multi-run welds','Moisture in the base metal'],ans:2,exp:'Slag inclusion: non-metallic slag particles trapped INSIDE the weld metal. Caused by incomplete slag removal between weld passes — the next pass traps the previous slag inside. Weakens the weld.'},
+{q:'The carburising (reducing) oxy-acetylene flame has excess:',opts:['Oxygen over acetylene','Equal oxygen and acetylene','Acetylene (fuel gas) over oxygen','No visible flame cone'],ans:2,exp:'Carburising flame = excess acetylene (fuel gas). Has a characteristic long feathery cone beyond the bright inner cone. Used for hard surface deposits (adds carbon to the surface) and some cast iron welding.'},
+{q:'Why must a welding helmet ALWAYS be worn during arc welding?',opts:['To prevent the welder from inhaling smoke','To protect against the intense UV and infrared radiation that causes arc eye (photokeratitis)','To identify the welder as a qualified professional','To prevent sparks from falling into the collar'],ans:1,exp:'Arc welding produces INTENSE UV radiation that causes arc eye (photokeratitis) — a painful flash burn of the cornea. Even brief unprotected exposure causes severe eye pain hours later. A proper auto-darkening or fixed-shade welding helmet is essential.'},
+{q:'Incomplete fusion as a welding defect means:',opts:['The weld penetrated too deep into the base metal','The weld bead is too wide for the joint gap','The weld metal did not properly bond to the base metal or previous weld pass','The electrode melted too fast during welding'],ans:2,exp:'Incomplete fusion = the weld metal fails to bond properly to the base metal or previous weld layer. Caused by too low a heat input or too fast travel speed. Results in a laminar weakness in the joint.'},
+{q:'Seaming in sheet metal fabrication involves:',opts:['Welding sheet metal edges together using high heat','Joining sheet metal edges by mechanically folding and interlocking them (no heat)','Cutting sheet metal edges using tin snips','Drilling holes along the sheet metal edges'],ans:1,exp:'Seaming = mechanically joining sheet metal edges by folding and interlocking them together — NO heat involved. Used for tin cans, ductwork, and roofing. A seaming operation can be done entirely by hand tools.'},
+{q:'DC welding is preferred over AC welding for:',opts:['Reducing equipment cost','Producing a smoother arc with less spatter — better for thin materials','Welding very thick steel sections','Large-scale industrial welding only'],ans:1,exp:'DC welding advantages: smoother arc, less spatter, easier striking and maintaining the arc, better for thinner materials and out-of-position welding. AC welding is cheaper (transformer) and better for thick sections.'},
+{q:'To prevent porosity in a weld, the base metal should be:',opts:['Pre-heated to maximum temperature before welding','Cleaned of rust, oil, moisture, and contamination before welding','Left with mill scale for better arc stability','Quenched in water immediately after welding'],ans:1,exp:'Porosity prevention: clean the base metal thoroughly — remove rust, oil, paint, moisture, and mill scale. These contaminants release gas during welding that gets trapped as porosity. Clean metal = sound weld.'},
+{q:'Undercutting can be prevented by:',opts:['Increasing welding current and travel speed','Decreasing the electrode size','Reducing welding current, slowing travel speed, and correcting electrode angle','Adding more filler metal passes over the weld'],ans:2,exp:'Undercutting prevention: REDUCE current, SLOW the travel speed, and ensure the electrode angle directs heat INTO the joint rather than onto the edges. Proper technique eliminates this defect.'},
+],
+mistakes:['Using oxidising flame on steel — oxidising flame burns/oxidises mild steel. Neutral flame is for steel.','Confusing porosity (gas INSIDE weld) with undercutting (groove at OUTSIDE edge of weld).','Saying riveting involves heat — riveting is cold (no heat). This is a guaranteed exam question.','Flux coating provides shielding and slag — students say it "provides filler metal" (the core wire provides filler, not the coating).','Looking at arc welding without a helmet even briefly — UV causes arc eye with symptoms hours later.'],
+tricks:['"What is the most common flame for general steel welding?" — options include oxidising and neutral. Neutral is correct.','They describe "a groove alongside the weld bead" — that is undercutting, NOT porosity (which is INSIDE the weld).','SMAW expansion question: students write "Surface" or "Semi-Metal" — it is SHIELDED Metal Arc Welding.','They ask which is a COLD joining process — both riveting and seaming are cold. Welding, brazing, soldering use heat.','Flux coating question: students confuse "shielding gas" (from flux coating) with "filler metal" (from electrode core wire). These are separate.'],
+mnemonic:'🔥 Oxy-acetylene flames: "NOC" = Neutral (steel) · Oxidising (brass) · Carburising (hard surface)\n💥 Welding defects: "PUSI" = Porosity · Undercutting · Slag inclusion · Incomplete fusion\n🔩 Cold processes (no heat): Riveting and Seaming\n👁️ Arc eye = UV radiation → ALWAYS wear a welding helmet'
+},
+
+{id:9,code:'T10',title:'Engineering Drawing',emoji:'📐',color:'#7B9CFF',
+questions:[
+{q:'In 1st angle orthographic projection, the right-side view is placed:',opts:['To the right of the front view','Above the front view','To the LEFT of the front view (opposite side to viewing direction)','Below the front view'],ans:2,exp:'1st angle rule: views are placed on the OPPOSITE side to the viewing direction. Looking from the right → view placed on the LEFT. Nigeria uses 1st angle (European standard) as its engineering drawing standard.'},
+{q:'In 3rd angle orthographic projection, the plan (top view) is placed:',opts:['Below the front view','Above the front view','To the left of the front view','To the right of the front view'],ans:1,exp:'3rd angle rule: views placed on the SAME side as the viewing direction. Looking from ABOVE → plan placed ABOVE front view. 3rd angle is the American/Canadian standard.'},
+{q:'Isometric drawing lines are drawn at what angle to the horizontal?',opts:['45°','60°','30°','15°'],ans:2,exp:'Isometric drawing: ALL principal axes are drawn at 30° to the horizontal (two axes at 30° left and right, vertical axis at 90°). NEVER 45°. This is tested every single year in engineering drawing exams.'},
+{q:'Hidden edges on an engineering drawing are represented by:',opts:['Thick continuous lines','Chain (dash-dot) lines','Dashed (broken) thin lines','Continuous thin lines with arrows'],ans:2,exp:'Hidden edges = dashed (broken) thin lines. Visible edges = thick continuous lines. Centre lines = chain (long-short dash) lines. Dimension lines = continuous thin lines with arrowheads.'},
+{q:'Orthographic projection shows a 3D object as:',opts:['A single 3D pictorial view drawn at 30° axes','Multiple separate 2D views at right angles to the object faces','A shaded perspective drawing from one viewpoint','An isometric view with true-scale measurements'],ans:1,exp:'Orthographic projection = multiple separate 2D views (front view, plan/top view, side view) each projected at RIGHT ANGLES to the respective face of the object. Each view shows only two dimensions.'},
+{q:'The symbol showing a truncated cone with apex pointing TOWARD the circle identifies:',opts:['3rd angle projection (American)','Isometric projection','1st angle projection (European/Nigerian)','Oblique projection'],ans:2,exp:'1st angle symbol: cone apex points TOWARD the circle. 3rd angle symbol: cone apex points AWAY from the circle. Nigeria uses 1st angle (British engineering legacy). Always check the symbol on a drawing title block.'},
+{q:'A centre line on an engineering drawing is drawn as:',opts:['Thick continuous line','Dashed thin line','Continuous thin line','Chain line (alternating long and short dashes)'],ans:3,exp:'Centre lines = chain lines (alternating long dash, short dash, long dash). Used for: axes of symmetry, holes, bolts, centres of circles, and lines of symmetry. Never use thick solid lines for centres.'},
+{q:'Isometric drawing differs from orthographic projection in that isometric:',opts:['Shows multiple 2D views','Shows one single 3D pictorial view of the object','Uses only horizontal and vertical lines','Is only used for circular objects'],ans:1,exp:'Isometric = ONE single 3D pictorial view that shows three faces of the object simultaneously — it appears 3D on 2D paper. Orthographic = multiple separate 2D flat views. Isometric is faster to interpret; orthographic is more precise for manufacturing.'},
+{q:'The diameter symbol used in engineering dimensions is:',opts:['R','D','Ø','δ'],ans:2,exp:'Ø = diameter. R = radius. These symbols precede the dimension number on drawings: "Ø50" means 50mm diameter hole. "R25" means 25mm radius. Always write the symbol before the number.'},
+{q:'Which instrument is used to draw accurate horizontal lines on a drawing board?',opts:['Set square','Compass','T-square','Protractor'],ans:2,exp:'A T-square slides along the edge of the drawing board to draw accurate horizontal lines. The 30°/60° and 45° set squares are placed on the T-square to draw angles and vertical lines at precise angles.'},
+{q:'In 1st angle projection, the plan (top view) is placed:',opts:['Above the front view','To the right of the front view','Below the front view (opposite to looking direction which is downward)','To the left of the front view'],ans:2,exp:'1st angle: plan (top view — you look DOWN at the object) is placed BELOW the front view (opposite side from where you look). In 3rd angle, the plan goes ABOVE (same side as looking direction).'},
+{q:'A dimension line on an engineering drawing is:',opts:['A thick continuous line showing object edges','A dashed line showing hidden features','A chain line showing axis of symmetry','A continuous thin line with arrowheads at each end showing a dimension'],ans:3,exp:'Dimension lines = continuous thin lines with arrowheads at both ends, indicating the distance being dimensioned. Projection/extension lines extend from the object to where the dimension line terminates.'},
+{q:'The set squares available in a drawing kit are typically:',opts:['30°/60° and 45°','45°/90° and 60°','30°/45° and 60°/90°','60°/90° and 30°/45°'],ans:0,exp:'Standard set squares: 30°/60° triangle (for 30°, 60°, and 90° angles) and 45° triangle (for 45° and 90° angles). Combined with the T-square, these allow drawing of all standard engineering angles.'},
+{q:'Engineering drawing is described as "the universal language of engineers" because:',opts:['All engineers speak English globally','Drawings communicate exact dimensions and shapes identically to trained engineers regardless of language or country','Only registered engineers can legally read drawings','Drawings use mathematical symbols understood by scientists only'],ans:1,exp:'Engineering drawing uses standardised symbols, line types, and projection methods that convey exact dimensional information identically to any trained engineer globally — regardless of spoken language. No ambiguity, no translation needed.'},
+{q:'All dimensions on an engineering drawing should be in:',opts:['Mixed units as convenient for the drawer','Consistent units throughout (usually millimetres in engineering)','Centimetres for large parts and millimetres for small parts','Whatever the manufacturer prefers'],ans:1,exp:'All dimensions must use consistent units — typically millimetres (mm) in engineering drawing (SI/ISO standard). Mixing units (cm and mm on the same drawing) causes dangerous manufacturing errors. The unit is stated in the title block, not next to every dimension.'},
+],
+mistakes:['Saying isometric axes are at 45° — they are ALWAYS 30° to the horizontal. 45° is WRONG.','Placing the plan view in the wrong position: 1st angle = plan BELOW front view; 3rd angle = plan ABOVE front view.','Drawing hidden edges as thick solid lines — hidden edges = DASHED thin lines.','Confusing 1st angle (European, views on opposite side) with 3rd angle (American, views on same side).','Forgetting the Ø symbol before diameter dimensions — writing "50" instead of "Ø50" loses marks in theory questions.'],
+tricks:['"Which projection shows views on the SAME side as the viewing direction?" — students often answer 1st angle. Correct: 3rd angle.','They show the projection symbol and ask 1st or 3rd: cone pointing TOWARD circle = 1st angle.','Isometric axis question: 45° is always one of the options — always choose 30°.','They ask "which projection is used in Nigeria?" — Nigeria uses 1st angle (British/European standard, not American 3rd angle).','They ask about centre lines and include "dashed" as an option — centre lines = CHAIN (dash-dot), not plain dashes.'],
+mnemonic:'📐 1st vs 3rd angle: "1st = Opposite side (European) | 3rd = Same side (American)"\n✏️ Isometric = 30° ALWAYS (never 45°). "ISO = thIrty"\n🗂️ Line types: Visible=thick solid · Hidden=dashed · Centre=chain · Dimension=thin+arrows\n🇳🇬 Nigeria uses 1st angle projection (British legacy)'
+}
+];
+
+/* ═══════════════════════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════════════════════ */
+let view = 'home'; // 'home' | 'topic'
+let curTopic = 0;
+let curTab = 'questions'; // 'questions' | 'mistakes' | 'tricks' | 'mnemonic'
+const answered = {}; // key: `${tid}_${qidx}` → selected option index
+const openPanels = new Set();
+
+/* ═══════════════════════════════════════════════════════════
+   HELPERS
+═══════════════════════════════════════════════════════════ */
+function topicScore(tid){
+  const t = TOPICS[tid];
+  let correct=0, total=0;
+  t.questions.forEach((_,i)=>{
+    const k=`${tid}_${i}`;
+    if(answered[k]!==undefined){ total++; if(answered[k]===t.questions[i].ans) correct++; }
+  });
+  return {correct,total,pct:total?Math.round(correct/t.questions.length*100):0};
+}
+function globalScore(){
+  let correct=0,total=0;
+  TOPICS.forEach(t=>{ const s=topicScore(t.id); correct+=s.correct; total+=s.total; });
+  return {correct,total};
+}
+function grade(pct){
+  if(pct>=80) return {text:'🏆 Excellent',color:'var(--green)'};
+  if(pct>=60) return {text:'👍 Good',color:'var(--blue)'};
+  if(pct>=40) return {text:'📖 Keep Studying',color:'var(--gold)'};
+  return {text:'💪 Needs Work',color:'var(--red)'};
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RENDER
+═══════════════════════════════════════════════════════════ */
+function render(){
+  const gs = globalScore();
+  document.getElementById('global-score').textContent = `Score: ${gs.correct} / ${gs.total}`;
+  const app = document.getElementById('app');
+  if(view==='home') app.innerHTML = renderHome();
+  else app.innerHTML = renderTopicView();
+  bindEvents();
+}
+
+/* ── HOME ── */
+function renderHome(){
+  const gs = globalScore();
+  const totalQ = TOPICS.reduce((a,t)=>a+t.questions.length,0);
+  const pct = Math.round(gs.correct/totalQ*100);
+  return `
+  <div class="home-hero fade-in">
+    <div class="home-eyebrow">Zenith Empire · FUHAS Enugu · 100 Level</div>
+    <div class="home-title">GET 103<br/>Workshop Practice</div>
+    <div class="home-subtitle">Complete CBT exam preparation covering all 10 topics with high-yield questions, exam traps, and mnemonics.</div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-num">${pct}%</div><div class="stat-lbl">Overall Progress</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:var(--green)">${gs.correct}</div><div class="stat-lbl">Correct Answers</div></div>
+      <div class="stat-box"><div class="stat-num">${totalQ}</div><div class="stat-lbl">Total Questions</div></div>
+      <div class="stat-box"><div class="stat-num">${TOPICS.length}</div><div class="stat-lbl">Topics</div></div>
+    </div>
+  </div>
+  <div class="gp-bar">
+    <div class="gp-label">Overall Progress</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+  </div>
+
+  <div class="sec-head">📚 All Topics</div>
+  <div class="topic-grid">
+    ${TOPICS.map(t=>{
+      const s=topicScore(t.id);
+      return `<div class="topic-card" data-tid="${t.id}">
+        <div class="tc-top">
+          <div>
+            <div class="tc-code">${t.code}</div>
+            <div class="tc-title" style="color:${t.color};">${t.title}</div>
+          </div>
+          <div class="tc-emoji">${t.emoji}</div>
+        </div>
+        <div class="tc-progress">
+          <div class="tc-bar"><div class="tc-fill" style="width:${s.pct}%;background:${t.color}"></div></div>
+          <div class="tc-pct">${s.correct}/${t.questions.length}</div>
+        </div>
+        <div class="tc-meta">${s.total} answered · ${t.questions.length-s.total} remaining</div>
+      </div>`;
+    }).join('')}
+  </div>
+
+  <div class="priority-panel" style="margin-top:20px">
+    <div class="sec-head" style="margin-bottom:12px">⚡ Exam Priority Guide</div>
+    <div class="priority-row">
+      ${[['🔥🔥🔥','Workshop Safety','#F0616D'],['🔥🔥🔥','Measuring Instruments','#7B9CFF'],['🔥🔥🔥','Basic Electricity','#3ECFA0'],['🔥🔥','Machine Tools','#F5C55A'],['🔥🔥','Engineering Materials','#E8A020'],['🔥🔥','Bench Work','#3ECFA0'],['🔥','Workshop Calculations','#A78BFA'],['🔥','Engineering Drawing','#7B9CFF'],['🔥','Welding','#F0616D'],['🔥','Woodworking','#A78BFA']].map(([f,n,c])=>`
+      <div class="ptag"><span>${f}</span><span style="font-size:12px;font-weight:600;color:${c}">${n}</span></div>`).join('')}
+    </div>
+  </div>
+  ${renderGoldenSheet()}
+  `;
+}
+
+/* ── GOLDEN REVISION SHEET ── */
+function renderGoldenSheet(){
+  const defs=[
+    ['Workshop Safety','Rules, practices, and PPE designed to prevent accidents and protect workers.'],
+    ['PPE','Personal Protective Equipment — equipment worn on the body to minimise hazard exposure.'],
+    ['Metrology','The science of measurement — accuracy, standardisation, and application of instruments.'],
+    ['Least Count','Smallest measurement an instrument can accurately read.'],
+    ['Tolerance','Acceptable variation = Upper Limit − Lower Limit (designed, not an error).'],
+    ['Clearance Fit','Shaft always smaller than hole — a gap always exists.'],
+    ['Interference Fit','Shaft always larger than hole — force required to assemble.'],
+    ['Tapping','Cutting internal (female) threads inside a hole using a tap.'],
+    ['Dieing','Cutting external (male) threads on a rod using a die.'],
+    ['Jig','Guides cutting tool AND holds the workpiece.'],
+    ['Fixture','Holds/locates workpiece only — no tool guidance.'],
+    ['Ferrous metals','Contain iron (e.g. mild steel, cast iron, stainless steel).'],
+    ['Annealing','Heat then cool slowly in furnace — softens, relieves stress.'],
+    ['Tempering','Reheat hardened steel at lower temp — reduces brittleness, restores toughness.'],
+    ['Normalising','Heat then cool in still air — refines grain structure.'],
+    ['Ohm\'s Law','V = IR — Voltage = Current × Resistance.'],
+    ['SMAW','Shielded Metal Arc Welding — stick welding with coated electrode.'],
+    ['Neutral Flame','Balanced 1:1 O₂:C₂H₂ — standard for welding mild steel.'],
+    ['Seasoning','Controlled drying of timber to reduce moisture content.'],
+    ['Orthographic','Multiple separate 2D views of a 3D object at right angles.'],
+    ['Isometric','Single 3D pictorial view with all axes at 30° to horizontal.'],
+    ['Porosity','Gas pockets trapped inside the weld — causes weakness.'],
+    ['Undercutting','Groove at the weld edge from excessive current or travel speed.'],
+  ];
+  const formulas=[
+    ['Tolerance','Upper Limit − Lower Limit'],
+    ['Cutting Speed RPM','N = (1000 × V) / (π × D)'],
+    ['Ohm\'s Law','V = IR  |  I = V/R  |  R = V/I'],
+    ['Electrical Power','P = VI = I²R = V²/R (Watts)'],
+    ['Electrical Energy','E = P(kW) × t(hours) = kWh'],
+    ['Vernier Reading','Main Scale + (Vernier div × Least Count)'],
+    ['Micrometer Reading','Sleeve reading + (Thimble div × 0.01mm)'],
+    ['Series Resistance','R_T = R₁ + R₂ + R₃'],
+    ['Parallel Resistance','1/R_T = 1/R₁ + 1/R₂ + 1/R₃'],
+  ];
+  const traps=[
+    'Water ONLY for Class A fires — NEVER on oil/gas/metal fires.',
+    'Burns = cold running water 10–20 min. NEVER ice. NEVER butter.',
+    'More Vernier divisions = MORE precise (50-div > 20-div).',
+    'Tolerance = designed allowance. Error = a mistake. They are different.',
+    'TAP = internal threads (nut). DIE = external threads (bolt). Never swap.',
+    'In a lathe: WORKPIECE rotates. Cutting tool does NOT rotate.',
+    'Jig guides the tool. Fixture only holds the work. They are NOT the same.',
+    'Tempering REDUCES hardness slightly to add toughness — does NOT increase hardness.',
+    'Annealing = furnace cooled (slow). Normalising = air cooled (faster).',
+    'Brass = Cu+Zn. Bronze = Cu+Sn. Swapping = #1 materials trap.',
+    'Balsa = HARDWOOD (deciduous tree) even though it is physically soft.',
+    'Nigeria AC = 50Hz. USA = 60Hz. Never write 60Hz in a Nigerian exam.',
+    'Neutral flame for steel welding. Oxidising flame BURNS/damages steel.',
+    'Isometric axes = 30° to horizontal. NEVER 45°. Tested every year.',
+    '1st angle views = OPPOSITE side. 3rd angle views = SAME side.',
+  ];
+  const mnemos=[
+    ['Fire Classes','A Boy Can Die → A=Ash(solids) · B=Burning liquids · C=Cylinder gases · D=Dangerous metals'],
+    ['PPE head-to-toe','HGEA-GB → Hard hat · Goggles · Ear defenders · Apron · Gloves · Boots'],
+    ['Precision order','SVM → Steel rule < Vernier caliper < Micrometer'],
+    ['Fits types','CIA → Clearance · Interference · trAnsition'],
+    ['Thread cutting','T-I / D-O → Tap=Inside(nut) · Die=Outside(bolt)'],
+    ['Machine movers','Lathe:Workpiece · Shaper:Tool · Milling:Cutter · Drill:Bit spins+plunges'],
+    ['Jig vs Fixture','JIG Guides. FIXture FIXes.'],
+    ['Heat treatments','HTAN → Hardening · Tempering · Annealing · Normalising'],
+    ['Cooling speeds','Quench → Air → Furnace (fastest to slowest)'],
+    ['Brass vs Bronze','Brass=Cu+Zinc · Bronze=Cu+Tin (Bronze Age = TIN age)'],
+    ['Ohm\'s Law','V top, I and R below. Cover unknown → V=IR · I=V/R · R=V/I'],
+    ['Circuits','Series=one road(same I) · Parallel=many roads(same V)'],
+    ['Welding flames','NOC → Neutral(steel) · Oxidising(brass) · Carburising(hard surface)'],
+    ['Welding defects','PUSI → Porosity · Undercutting · Slag inclusion · Incomplete fusion'],
+    ['Wood classification','Hardwood=Deciduous(sheds) · Softwood=Coniferous(stays green)'],
+    ['Projection angles','1st=Opposite side · 3rd=Same side · Isometric=30° always'],
+  ];
+  return `
+  <div style="margin-top:28px">
+  <div class="sec-head" style="margin-bottom:14px">⭐ Golden Revision Sheet</div>
+
+  <div class="golden-section">
+    <div class="golden-head">
+      <div class="golden-head-title">⭐ Master Definitions</div>
+      <div class="golden-head-sub">One night before the exam — every key definition in one place</div>
+    </div>
+    <div class="golden-body">
+      ${defs.map(([t,d])=>`<div class="golden-item"><span class="golden-term">${t}</span><span>${d}</span></div>`).join('')}
+    </div>
+  </div>
+
+  <div class="golden-section">
+    <div class="golden-head"><div class="golden-head-title">⚡ Flash Formulae</div></div>
+    <div class="golden-body">
+      ${formulas.map(([n,v])=>`<div class="formula-row"><span class="formula-name">${n}</span><span class="formula-val">${v}</span></div>`).join('')}
+    </div>
+  </div>
+
+  <div class="golden-section">
+    <div class="golden-head"><div class="golden-head-title">🧠 All Mnemonics</div></div>
+    <div class="golden-body">
+      ${mnemos.map(([n,m])=>`<div class="mnemo-list-item"><span class="mnemo-bullet">◆</span><div><strong style="color:var(--gold2)">${n}:</strong> ${m}</div></div>`).join('')}
+    </div>
+  </div>
+
+  <div class="golden-section">
+    <div class="golden-head">
+      <div class="golden-head-title">⛔ Top 15 Exam Traps</div>
+      <div class="golden-head-sub">Read these twice — they cost marks every year</div>
+    </div>
+    <div class="golden-body">
+      ${traps.map(t=>`<div class="trap-item"><span class="trap-icon">⛔</span><span>${t}</span></div>`).join('')}
+    </div>
+  </div>
+  </div>`;
+}
+
+/* ── TOPIC VIEW ── */
+function renderTopicView(){
+  const t = TOPICS[curTopic];
+  const s = topicScore(t.id);
+  const tabs=[{id:'questions',label:`📝 Questions (${t.questions.length})`},{id:'mistakes',label:'⚠️ Common Mistakes'},{id:'tricks',label:'🎯 Lecturer Tricks'},{id:'mnemonic',label:'🧠 Mnemonic'}];
+  return `
+  <button class="back-btn" id="btn-back">← All Topics</button>
+  <div class="topic-header fade-in">
+    <div class="th-left">
+      <div class="th-eyebrow">${t.code} · ${t.emoji} · FUHAS GET 103</div>
+      <div class="th-title" style="color:${t.color}">${t.title}</div>
+    </div>
+    <div class="th-right">
+      <div class="th-score" style="color:${t.color}">${s.correct}<span style="font-size:18px;color:var(--muted)">/${s.total}</span></div>
+      <div class="th-score-lbl">answered</div>
+    </div>
+  </div>
+  <div class="th-bar"><div class="bar-fill" style="width:${s.pct}%;background:${t.color}"></div></div>
+
+  <div class="tab-strip" style="margin-top:14px">
+    ${tabs.map(tb=>`<button class="tab-btn ${curTab===tb.id?'on':''}" data-tab="${tb.id}">${tb.label}</button>`).join('')}
+  </div>
+
+  <div class="fade-in">
+    ${curTab==='questions'?renderQuestions(t):curTab==='mistakes'?renderInfoList(t.mistakes,'mistake','⚠️ Common Mistakes'):curTab==='tricks'?renderInfoList(t.tricks,'trick','🎯 Lecturer Tricks'):renderMnemonicTab(t)}
+  </div>`;
+}
+
+function renderQuestions(t){
+  return t.questions.map((q,i)=>{
+    const k=`${t.id}_${i}`;
+    const sel=answered[k];
+    const done=sel!==undefined;
+    return `<div class="q-card" id="qc_${k}">
+      <div class="q-text-row">
+        <span class="q-num">Q${i+1}</span>
+        <span class="q-text">${q.q}</span>
+      </div>
+      ${q.opts.map((o,oi)=>{
+        let cls='opt';
+        let dis='';
+        if(done){
+          dis='disabled';
+          if(oi===q.ans) cls+=' correct';
+          else if(oi===sel) cls+=' wrong';
+        }
+        return `<button class="${cls}" ${dis} data-key="${k}" data-opt="${oi}" data-ans="${q.ans}">
+          <span class="opt-letter">${['A','B','C','D'][oi]}</span>
+          <span>${o}</span>
+        </button>`;
+      }).join('')}
+      ${done?`<div class="explanation${sel!==q.ans?' wrong-exp':''}">
+        <div class="exp-label ${sel===q.ans?'correct':'wrong'}">${sel===q.ans?'✅ Correct':'❌ Incorrect'}</div>
+        ${q.exp}
+      </div>`:''}
+    </div>`;
+  }).join('');
+}
+
+function renderInfoList(items, cls, title){
+  return `<div class="info-section">
+    <div class="info-section-head">${title}</div>
+    ${items.map((item,i)=>{
+      const pid=`panel_${cls}_${curTopic}_${i}`;
+      const isOpen=openPanels.has(pid);
+      return `<div class="info-card ${cls}">
+        <div class="info-card-head" data-panel="${pid}">
+          <span class="info-card-num">#${i+1}</span>
+          <span class="info-card-q">${cls==='mistake'?'⚠️ Click to reveal this common mistake':'🎯 Click to reveal this lecturer trick'}</span>
+          <span class="info-card-arrow ${isOpen?'open':''}">▶</span>
+        </div>
+        <div class="info-card-body ${isOpen?'open':''}"><p>${item}</p></div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function renderMnemonicTab(t){
+  const s=topicScore(t.id);
+  const g=grade(s.pct);
+  return `
+  <div class="mnemonic-card">
+    <div class="mnemo-icon">🧠</div>
+    <div class="mnemo-head">Master Mnemonic</div>
+    <div class="mnemo-text">${t.mnemonic.replace(/\n/g,'<br/><br/>')}</div>
+  </div>
+  <div class="perf-card">
+    <div class="perf-head">📊 Your Performance — ${t.title}</div>
+    <div class="perf-ring-row">
+      <div class="perf-ring"><div class="perf-pct">${s.pct}%</div><div class="perf-pct-lbl">score</div></div>
+      <div class="perf-info">
+        <div class="perf-grade" style="color:${g.color}">${g.text}</div>
+        <div class="perf-detail">${s.correct} correct · ${s.total} attempted · ${t.questions.length} total questions</div>
+        <div class="perf-bar-wrap">
+          <div class="perf-bar-lbl">Progress</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${s.pct}%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   EVENTS
+═══════════════════════════════════════════════════════════ */
+function bindEvents(){
+  // topic cards
+  document.querySelectorAll('.topic-card').forEach(el=>{
+    el.addEventListener('click',()=>{ curTopic=parseInt(el.dataset.tid); curTab='questions'; view='topic'; render(); window.scrollTo(0,0); });
+  });
+  // back button
+  const bb=document.getElementById('btn-back');
+  if(bb) bb.addEventListener('click',()=>{ view='home'; render(); window.scrollTo(0,0); });
+  // tabs
+  document.querySelectorAll('.tab-btn[data-tab]').forEach(btn=>{
+    btn.addEventListener('click',()=>{ curTab=btn.dataset.tab; render(); window.scrollTo(0,58); });
+  });
+  // answer options
+  document.querySelectorAll('.opt[data-key]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const k=btn.dataset.key;
+      if(answered[k]!==undefined) return;
+      answered[k]=parseInt(btn.dataset.opt);
+      render();
+      setTimeout(()=>{ const el=document.getElementById('qc_'+k); if(el) el.scrollIntoView({behavior:'smooth',block:'nearest'}); },60);
+    });
+  });
+  // info panels
+  document.querySelectorAll('.info-card-head[data-panel]').forEach(el=>{
+    el.addEventListener('click',()=>{
+      const pid=el.dataset.panel;
+      if(openPanels.has(pid)) openPanels.delete(pid); else openPanels.add(pid);
+      render();
+    });
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════════════════ */
+render();
+</script>
+</body>
+</html>
